@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuốn Sách Kỷ Niệm</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #2c241b;
+    background-image: 
+      radial-gradient(ellipse at center, #3d3226 0%, #1a1510 70%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Patrick Hand', cursive;
+    color: #e8dcc8;
+    overflow-x: hidden;
+    padding: 20px;
+  }
+
+  h1 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 3.4rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    color: #f0e6d2;
+  }
+
+  .subtitle {
+    opacity: 0.85;
+    margin-bottom: 30px;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== BOOK ===== */
+  .book-wrapper {
+    perspective: 2000px;
+    margin-bottom: 40px;
+  }
+
+  .book {
+    width: 720px;
+    height: 480px;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .page {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: pointer;
+  }
+
+  .page.flipped {
+    transform: rotateY(-180deg);
+  }
+
+  .page-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: #f4ecd8;
+    background-image: 
+      linear-gradient(90deg, rgba(0,0,0,0.03) 0%, transparent 8%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    border: 1px solid #c9b896;
+    box-shadow: 
+      inset 0 0 40px rgba(139, 119, 80, 0.15),
+      4px 0 12px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .page-face.front {
+    z-index: 2;
+  }
+
+  .page-face.back {
+    transform: rotateY(180deg);
+    background: #efe6d0;
+  }
+
+  /* Cover */
+  .cover .page-face.front {
+    background: #5c4033;
+    background-image: linear-gradient(135deg, #6b4a3a 0%, #3e2a22 100%);
+    color: #f0e6d2;
+    flex-direction: column;
+    gap: 12px;
+    border: 8px solid #3a2a20;
+    box-shadow: 
+      inset 0 0 60px rgba(0,0,0,0.4),
+      0 0 0 2px #8b6f47;
+  }
+
+  .cover-title {
+    font-size: 3.1rem;
+    text-align: center;
+    letter-spacing: 3px;
+  }
+
+  .cover-sub {
+    font-size: 1.35rem;
+    opacity: 0.9;
+  }
+
+  /* Media */
+  .media-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    position: relative;
+  }
+
+  .media-container img,
+  .media-container video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border: 6px solid #fff;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+    background: #fff;
+  }
+
+  .page-number {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 1.25rem;
+    color: #8b7355;
+  }
+
+  /* Nút xóa từng trang */
+  .delete-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: rgba(120, 40, 40, 0.85);
+    color: #f0e6d2;
+    border: 2px solid #c97b7b;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.2s;
+    line-height: 1;
+  }
+
+  .delete-btn:hover {
+    background: #a33;
+    transform: scale(1.1);
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  button {
+    background: #5c4033;
+    color: #f0e6d2;
+    border: 2px solid #8b6f47;
+    padding: 10px 22px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.35rem;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  button:hover {
+    background: #6e4f3e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .upload-btn {
+    background: #3d5a40;
+    border-color: #6b8f71;
+  }
+
+  .upload-btn:hover {
+    background: #4a6e4d;
+  }
+
+  input[type="file"] {
+    display: none;
+  }
+
+  .page-info {
+    font-size: 1.35rem;
+    opacity: 0.9;
+    min-width: 140px;
+    text-align: center;
+  }
+
+  .empty-msg {
+    text-align: center;
+    padding: 40px;
+    color: #8b7355;
+    font-size: 1.4rem;
+  }
+
+  @media (max-width: 780px) {
+    .book {
+      width: 92vw;
+      height: 62vw;
+      max-height: 420px;
+    }
+    h1 { font-size: 2.7rem; }
+    .cover-title { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Kỷ Niệm</h1>
+  <p class="subtitle">Những trang giấy cũ chứa đựng những khoảnh khắc đẹp</p>
+
+  <div class="book-wrapper">
+    <div class="book" id="book"></div>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn" onclick="prevPage()" disabled>← Trang trước</button>
+    <span class="page-info" id="pageInfo">Trang bìa</span>
+    <button id="nextBtn" onclick="nextPage()">Trang sau →</button>
+  </div>
+
+  <div>
+    <label class="upload-btn" style="display:inline-block; padding:10px 22px; cursor:pointer; font-family:'Patrick Hand',cursive; font-size:1.35rem;">
+      + Thêm ảnh / video
+      <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+    </label>
+    <button onclick="clearAll()" style="margin-left:12px; background:#5c3030; border-color:#8b4747;">Xóa tất cả</button>
+  </div>
+
+<script>
+  let mediaList = [];
+  let currentPage = 0;
+  let totalPages = 1;
+
+  const book = document.getElementById('book');
+  const fileInput = document.getElementById('fileInput');
+  const pageInfo = document.getElementById('pageInfo');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  fileInput.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files);
+    files.forEach(file => {
+      const url = URL.createObjectURL(file);
+      const type = file.type.startsWith('video') ? 'video' : 'image';
+      mediaList.push({ type, url, name: file.name });
+    });
+    buildBook();
+    fileInput.value = '';
+  });
+
+  function clearAll() {
+    if (!confirm('Bạn có chắc muốn xóa hết kỷ niệm?')) return;
+    mediaList.forEach(m => URL.revokeObjectURL(m.url));
+    mediaList = [];
+    currentPage = 0;
+    buildBook();
+  }
+
+  // Xóa 1 ảnh/video cụ thể
+  function deleteMedia(index) {
+    if (!confirm('Bạn muốn xóa ảnh/video này?')) return;
+
+    // Giải phóng bộ nhớ
+    URL.revokeObjectURL(mediaList[index].url);
+    
+    // Xóa khỏi mảng
+    mediaList.splice(index, 1);
+
+    // Điều chỉnh trang hiện tại cho hợp lý
+    if (currentPage > mediaList.length) {
+      currentPage = mediaList.length;
+    }
+    if (currentPage > 0 && currentPage > mediaList.length) {
+      currentPage = mediaList.length;
+    }
+
+    buildBook();
+  }
+
+  function buildBook() {
+    book.innerHTML = '';
+    totalPages = mediaList.length + 1;
+
+    // ===== BÌA =====
+    const cover = document.createElement('div');
+    cover.className = 'page cover';
+    cover.dataset.index = 0;
+    cover.innerHTML = `
+      <div class="page-face front">
+        <div class="cover-title">Kỷ Niệm</div>
+        <div class="cover-sub">Những khoảnh khắc đáng nhớ</div>
+        <div style="margin-top:18px; font-size:1.2rem; opacity:0.75;">
+          ${mediaList.length} tấm ảnh / video
+        </div>
+      </div>
+      <div class="page-face back">
+        <div class="empty-msg">Mở sách để xem...</div>
+      </div>
+    `;
+    book.appendChild(cover);
+
+    // ===== MỖI ẢNH/VIDEO = 1 TRANG =====
+    mediaList.forEach((item, index) => {
+      const page = document.createElement('div');
+      page.className = 'page';
+      page.dataset.index = index + 1;
+
+      page.innerHTML = `
+        <div class="page-face front">
+          <div class="media-container">
+            ${createMediaHTML(item)}
+            <span class="page-number">${index + 1}</span>
+            <button class="delete-btn" onclick="event.stopPropagation(); deleteMedia(${index})" title="Xóa ảnh/video này">×</button>
+          </div>
+        </div>
+        <div class="page-face back">
+          <div class="empty-msg">Trang ${index + 1}</div>
+        </div>
+      `;
+      book.appendChild(page);
+    });
+
+    if (currentPage > totalPages) currentPage = totalPages;
+    updateBookState();
+  }
+
+  function createMediaHTML(item) {
+    if (item.type === 'video') {
+      return `<video src="${item.url}" controls playsinline style="max-width:100%;max-height:100%;"></video>`;
+    }
+    return `<img src="${item.url}" alt="${item.name}">`;
+  }
+
+  function updateBookState() {
+    const pages = document.querySelectorAll('.page');
+
+    pages.forEach(p => {
+      const idx = parseInt(p.dataset.index);
+      if (idx < currentPage) {
+        p.classList.add('flipped');
+        p.style.zIndex = 10 + idx;
+      } else {
+        p.classList.remove('flipped');
+        p.style.zIndex = 100 - idx;
+      }
+    });
+
+    if (currentPage === 0) {
+      pageInfo.textContent = 'Trang bìa';
+    } else if (currentPage > mediaList.length) {
+      pageInfo.textContent = 'Hết sách';
+    } else {
+      pageInfo.textContent = `Trang ${currentPage} / ${mediaList.length}`;
+    }
+
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage >= totalPages || mediaList.length === 0;
+  }
+
+  function nextPage() {
+    if (currentPage < totalPages) {
+      currentPage++;
+      updateBookState();
+    }
+  }
+
+  function prevPage() {
+    if (currentPage > 0) {
+      currentPage--;
+      updateBookState();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') nextPage();
+    if (e.key === 'ArrowLeft') prevPage();
+  });
+
+  book.addEventListener('click', (e) => {
+    // Không lật trang nếu bấm vào nút xóa hoặc video controls
+    if (e.target.closest('.delete-btn') || e.target.tagName === 'VIDEO') return;
+
+    const page = e.target.closest('.page');
+    if (!page) return;
+    const idx = parseInt(page.dataset.index);
+
+    if (idx === currentPage) nextPage();
+    else if (idx === currentPage - 1) prevPage();
+  });
+
+  buildBook();
+</script>
+</body>
+</html>
