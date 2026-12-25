@@ -134,17 +134,14 @@
     transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
   }
 
-  /* Khi đang ở trang bìa, dịch sách sang trái để căn giữa bìa */
   .book.closed-front {
     transform: translateX(-25%);
   }
 
-  /* Khi lật hết sang bìa sau, dịch sách sang phải để căn giữa */
   .book.closed-back {
     transform: translateX(25%);
   }
 
-  /* Bóng đổ dưới cuốn sách */
   .book::after {
     content: '';
     position: absolute;
@@ -157,7 +154,6 @@
     z-index: -1;
   }
 
-  /* Gáy sách ở giữa */
   .book-spine {
     position: absolute;
     top: -4px;
@@ -394,7 +390,6 @@
     color: var(--ink);
   }
 
-  /* Băng dính giấy vintage góc trên polaroid */
   .washi-tape {
     position: absolute;
     top: 8px;
@@ -426,7 +421,6 @@
     left: 16px;
   }
 
-  /* Nút xóa từng trang */
   .delete-btn {
     position: absolute;
     top: 10px;
@@ -458,7 +452,6 @@
     transform: scale(1.12);
   }
 
-  /* Trang trống / lời đề tựa */
   .empty-state {
     width: 100%;
     height: 100%;
@@ -752,7 +745,7 @@
       <span id="sfxLabel">Âm lật giấy: Bật</span>
     </button>
 
-    <label class="tool-pill" title="Chọn file nhạc MP3 từ máy làm nhạc nền">
+    <label class="tool-pill" title="Chọn file nhạc MP3 dùng chung cho cả lớp">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M9 18V5l12-2v13"></path>
         <circle cx="6" cy="18" r="3"></circle>
@@ -769,9 +762,7 @@
 
   <!-- Sân khấu sách 3D -->
   <div class="book-stage">
-    <div class="book closed-front" id="book">
-      <!-- Các trang sẽ được render bằng JS -->
-    </div>
+    <div class="book closed-front" id="book"></div>
   </div>
 
   <!-- Điều khiển trang & thao tác -->
@@ -815,7 +806,7 @@
   <div class="toast" id="toast"></div>
 
   <!-- Thẻ audio phát nhạc nền -->
-  <audio id="bgAudio" loop></audio>
+  <audio id="bgAudio" loop preload="metadata"></audio>
 
 <script>
   // =========================================================
@@ -826,10 +817,13 @@
     uploadPreset: 'a4-2427',
     firebaseUrl: 'https://a42427-80765-default-rtdb.asia-southeast1.firebasedatabase.app'
   };
-  const DB_ENDPOINT = `${CLOUD_CONFIG.firebaseUrl.replace(/\/$/, '')}/memories.json`;
+  const DB_ROOT = CLOUD_CONFIG.firebaseUrl.replace(/\/$/, '');
+  const DB_ENDPOINT = ${DB_ROOT}/memories.json;
+  const MUSIC_ENDPOINT = ${DB_ROOT}/bgMusic.json;
   const CACHE_KEY = 'cuon_sach_ky_niem_cloud_cache_v1';
+  const MUSIC_CACHE_KEY = 'cuon_sach_ky_niem_music_meta_v1';
 
-  // INDEXEDDB CHỈ DÙNG ĐỂ LƯU NHẠC NỀN TRÊN MÁY CÁ NHÂN
+  // INDEXEDDB DỰ PHÒNG NHẠC NỀN CỤC BỘ
   const DB_NAME = 'CuonSachKyNiemDB';
   const DB_VERSION = 1;
   const SETTINGS_STORE = 'settings';
@@ -876,9 +870,7 @@
   }
 
   function saveLocalCache() {
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(mediaList));
-    } catch (_) {}
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(mediaList)); } catch (_) {}
   }
 
   function loadLocalCache() {
@@ -945,7 +937,7 @@
   }
 
   // =========================================================
-  // 3. NHẠC NỀN DỊU NHẸ (LƯU TRONG INDEXEDDB)
+  // 3. NHẠC NỀN DÙNG CHUNG (CLOUDINARY + FIREBASE + DỰ PHÒNG)
   // =========================================================
   const musicInput = document.getElementById('musicInput');
   const bgAudio = document.getElementById('bgAudio');
@@ -953,28 +945,58 @@
   const musicPlayText = document.getElementById('musicPlayText');
   const musicFileLabel = document.getElementById('musicFileLabel');
   let musicObjectUrl = null;
+  let currentMusicMeta = null;
+  let isUploadingMusic = false;
 
-  musicInput.addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      await dbSaveSetting('bgMusic', { blob: file, name: file.name });
-      loadMusicFromBlob(file, file.name, true);
-      showToast('Đã thêm nhạc nền: ' + file.name);
-    } catch (_) {
-      showToast('Không thể lưu file nhạc nền.');
+  async function uploadMusicToCloudinary(file) {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CLOUD_CONFIG.uploadPreset);
+
+    const res = await fetch(
+      https://api.cloudinary.com/v1_1/${CLOUD_CONFIG.cloudName}/video/upload,
+      { method: 'POST', body: fd }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.secure_url) {
+      throw new Error(data?.error?.message || HTTP ${res.status});
     }
-    musicInput.value = '';
-  });
+    return {
+      url: data.secure_url,
+      name: file.name,
+      updatedAt: Date.now()
+    };
+  }
 
-  function loadMusicFromBlob(blob, name, autoPlay = false) {
-    if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
-    musicObjectUrl = URL.createObjectURL(blob);
-    bgAudio.src = musicObjectUrl;
-    bgAudio.volume = 0.45;
-    musicFileLabel.textContent = name.length > 18 ? name.slice(0, 16) + '...' : name;
+  async function saveSharedMusicMeta(meta) {
+    try { localStorage.setItem(MUSIC_CACHE_KEY, JSON.stringify(meta)); } catch (_) {}
+    const res = await fetch(MUSIC_ENDPOINT, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(meta)
+    });
+    if (!res.ok) throw new Error(Firebase HTTP ${res.status});
+  }
+
+  function applyMusicSource(src, name, shouldAutoPlay = false) {
+    const wasPlaying = !bgAudio.paused;
+    const isSameSrc = bgAudio.src === src;
+
+    if (musicObjectUrl && src !== musicObjectUrl) {
+      URL.revokeObjectURL(musicObjectUrl);
+      musicObjectUrl = null;
+    }
+
+    if (!isSameSrc) {
+      bgAudio.src = src;
+      bgAudio.volume = 0.45;
+    }
+
+    const displayName = name || 'Nhạc nền lớp';
+    musicFileLabel.textContent = displayName.length > 18 ? displayName.slice(0, 16) + '...' : displayName;
     musicPlayBtn.style.display = 'inline-flex';
-    if (autoPlay) {
+
+    if (shouldAutoPlay || (wasPlaying && !isSameSrc)) {
       bgAudio.play().then(() => {
         musicPlayBtn.classList.add('active');
         musicPlayText.textContent = 'Tạm dừng nhạc';
@@ -982,8 +1004,75 @@
         musicPlayBtn.classList.remove('active');
         musicPlayText.textContent = 'Phát nhạc';
       });
+    } else if (bgAudio.paused) {
+      musicPlayBtn.classList.remove('active');
+      musicPlayText.textContent = 'Phát nhạc';
     }
   }
+
+  function loadMusicFromBlob(blob, name, autoPlay = false) {
+    if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
+    musicObjectUrl = URL.createObjectURL(blob);
+    applyMusicSource(musicObjectUrl, name, autoPlay);
+  }
+
+  async function loadSharedMusic(silent = false) {
+    if (isUploadingMusic) return;
+    try {
+      const res = await fetch(MUSIC_ENDPOINT, { cache: 'no-store' });
+      if (!res.ok) throw new Error(HTTP ${res.status});
+      const meta = await res.json();
+
+      if (meta && meta.url) {
+        const changed = !currentMusicMeta ||
+          currentMusicMeta.url !== meta.url ||
+          currentMusicMeta.updatedAt !== meta.updatedAt;
+
+        if (changed) {
+          currentMusicMeta = meta;
+          try { localStorage.setItem(MUSIC_CACHE_KEY, JSON.stringify(meta)); } catch (_) {}
+          applyMusicSource(meta.url, meta.name, false);
+        }
+      }
+    } catch (err) {
+      if (!silent && !currentMusicMeta) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(MUSIC_CACHE_KEY) || 'null');
+          if (cached && cached.url) {
+            currentMusicMeta = cached;
+            applyMusicSource(cached.url, cached.name, false);
+          }
+        } catch (_) {}
+      }
+    }
+  }
+
+  musicInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    isUploadingMusic = true;
+    storageHint.textContent = Đang tải nhạc nền lên kho chung: ${file.name}...;
+
+    // Phát ngay trên máy người chọn cho mượt
+    loadMusicFromBlob(file, file.name, true);
+
+    try {
+      await dbSaveSetting('bgMusic', { blob: file, name: file.name });
+      const sharedMeta = await uploadMusicToCloudinary(file);
+      await saveSharedMusicMeta(sharedMeta);
+      currentMusicMeta = sharedMeta;
+      showToast('Đã cập nhật nhạc nền chung cho cả lớp!');
+      storageHint.textContent = Đã đồng bộ nhạc nền "${file.name}" cho cả lớp.;
+    } catch (err) {
+      console.error('Lỗi đồng bộ nhạc nền:', err);
+      showToast(Nhạc đã phát trên máy bạn, lỗi chia sẻ: ${err.message});
+      storageHint.textContent = Lỗi chia sẻ nhạc nền: ${err.message};
+    } finally {
+      isUploadingMusic = false;
+      musicInput.value = '';
+    }
+  });
 
   function toggleMusic() {
     if (!bgAudio.src) return;
@@ -1000,9 +1089,9 @@
   }
 
   // =========================================================
-  // 4. ĐỒNG BỘ CLOUDINARY & FIREBASE
+  // 4. ĐỒNG BỘ ẢNH/VIDEO CLOUDINARY & FIREBASE
   // =========================================================
-  let mediaList = []; // [{ id, type, url, name, caption, date, createdAt }]
+  let mediaList = [];
   let currentSpread = 0;
   let totalSheets = 1;
   let isUploading = false;
@@ -1024,12 +1113,12 @@
     fd.append('upload_preset', CLOUD_CONFIG.uploadPreset);
 
     const res = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUD_CONFIG.cloudName}/${resourceType}/upload`,
+      https://api.cloudinary.com/v1_1/${CLOUD_CONFIG.cloudName}/${resourceType}/upload,
       { method: 'POST', body: fd }
     );
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.secure_url) {
-      throw new Error(data?.error?.message || `HTTP ${res.status}`);
+      throw new Error(data?.error?.message || HTTP ${res.status});
     }
     return {
       id: Date.now() + Math.floor(Math.random() * 10000),
@@ -1049,17 +1138,15 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(mediaList)
     });
-    if (!res.ok) {
-      throw new Error(`Firebase HTTP ${res.status}`);
-    }
-    storageHint.textContent = `Đã đồng bộ ${mediaList.length} kỷ niệm lên kho chung của lớp.`;
+    if (!res.ok) throw new Error(Firebase HTTP ${res.status});
+    storageHint.textContent = Đã đồng bộ ${mediaList.length} kỷ niệm lên kho chung của lớp.;
   }
 
   async function loadFromFirebase(silent = false) {
     if (isUploading || isEditingField) return;
     try {
       const res = await fetch(DB_ENDPOINT, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw new Error(HTTP ${res.status});
       const data = await res.json();
       const items = Array.isArray(data)
         ? data.filter(Boolean)
@@ -1072,16 +1159,15 @@
         saveLocalCache();
         buildBook();
       } else {
-        storageHint.textContent = `Đã đồng bộ ${mediaList.length} kỷ niệm lên kho chung của lớp.`;
+        storageHint.textContent = Đã đồng bộ ${mediaList.length} kỷ niệm lên kho chung của lớp.;
       }
     } catch (err) {
       if (!silent) {
-        storageHint.textContent = `Đang xem bản lưu tạm trên máy (lỗi kết nối Firebase: ${err.message}).`;
+        storageHint.textContent = Đang xem bản lưu tạm trên máy (lỗi kết nối Firebase: ${err.message}).;
       }
     }
   }
 
-  // Thêm nhiều ảnh/video cùng lúc -> upload Cloudinary -> lưu Firebase
   fileInput.addEventListener('change', async (e) => {
     const files = Array.from(e.target.files);
     if (!files.length) return;
@@ -1091,7 +1177,7 @@
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      storageHint.textContent = `Đang tải lên (${i + 1}/${files.length}): ${file.name}...`;
+      storageHint.textContent = Đang tải lên (${i + 1}/${files.length}): ${file.name}...;
       try {
         const item = await uploadToCloudinary(file);
         mediaList.push(item);
@@ -1100,8 +1186,8 @@
         await syncToFirebase();
       } catch (err) {
         console.error('Lỗi upload:', err);
-        showToast(`Lỗi tải "${file.name}": ${err.message}`);
-        storageHint.textContent = `Lỗi tải "${file.name}": ${err.message}`;
+        showToast(Lỗi tải "${file.name}": ${err.message});
+        storageHint.textContent = Lỗi tải "${file.name}": ${err.message};
       }
     }
 
@@ -1109,14 +1195,13 @@
     fileInput.value = '';
 
     if (addedCount > 0) {
-      showToast(`Đã thêm ${addedCount} kỷ niệm cho cả lớp!`);
+      showToast(Đã thêm ${addedCount} kỷ niệm cho cả lớp!);
       if (currentSpread === 0) {
         setTimeout(() => nextPage(), 180);
       }
     }
   });
 
-  // Cập nhật ghi chú / ngày kỷ niệm và đồng bộ lên Firebase
   function updateMediaField(id, field, value) {
     const item = mediaList.find(m => m.id === id);
     if (!item) return;
@@ -1128,13 +1213,12 @@
       try {
         await syncToFirebase();
         showToast('Đã lưu ghi chú.');
-      } catch (err) {
+      } catch (_) {
         showToast('Lỗi lưu ghi chú lên Firebase.');
       }
     }, 600);
   }
 
-  // Xóa 1 trang kỷ niệm
   function confirmDeleteMedia(id) {
     openModal(
       'Xóa kỷ niệm này?',
@@ -1147,14 +1231,13 @@
         try {
           await syncToFirebase();
           showToast('Đã xóa 1 trang kỷ niệm.');
-        } catch (err) {
+        } catch (_) {
           showToast('Lỗi cập nhật Firebase.');
         }
       }
     );
   }
 
-  // Xóa tất cả
   function confirmClearAll() {
     if (mediaList.length === 0) {
       showToast('Cuốn sách hiện chưa có kỷ niệm nào.');
@@ -1170,7 +1253,7 @@
         try {
           await syncToFirebase();
           showToast('Đã làm mới cuốn sách chung.');
-        } catch (err) {
+        } catch (_) {
           showToast('Lỗi xóa trên Firebase.');
         }
       }
@@ -1192,8 +1275,8 @@
     }
 
     const mediaTag = item.type === 'video'
-      ? `<video src="${escapeHtml(item.url)}" controls playsinline preload="metadata"></video>`
-      : `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.name || 'Kỷ niệm')}" loading="lazy">`;
+      ? <video src="${escapeHtml(item.url)}" controls playsinline preload="metadata"></video>
+      : <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.name || 'Kỷ niệm')}" loading="lazy">;
 
     return `
       <div class="media-page">
@@ -1247,7 +1330,6 @@
     const innerSheets = Math.max(1, Math.ceil(mediaList.length / 2));
     totalSheets = 1 + innerSheets + 1;
 
-    // Tờ 0: Bìa trước & lời đề tựa
     const coverSheet = document.createElement('div');
     coverSheet.className = 'page cover';
     coverSheet.dataset.index = 0;
@@ -1270,7 +1352,6 @@
     `;
     bookEl.appendChild(coverSheet);
 
-    // Các tờ nội dung (2 kỷ niệm / tờ)
     for (let s = 0; s < innerSheets; s++) {
       const sheetIdx = s + 1;
       const frontItem = mediaList[s * 2] || null;
@@ -1290,7 +1371,6 @@
       bookEl.appendChild(sheet);
     }
 
-    // Tờ cuối: Trang kết & bìa sau
     const endSheet = document.createElement('div');
     endSheet.className = 'page cover-back';
     endSheet.dataset.index = totalSheets - 1;
@@ -1337,7 +1417,7 @@
       pageInfo.textContent = 'Bìa sau';
     } else {
       const rightNum = (currentSpread - 1) * 2 + 1;
-      pageInfo.textContent = `Trang ${rightNum}`;
+      pageInfo.textContent = Trang ${rightNum};
     }
 
     pageSlider.value = currentSpread;
@@ -1456,14 +1536,22 @@
       }
     } catch (_) {}
 
-    await loadFromFirebase(false);
+    await Promise.all([
+      loadFromFirebase(false),
+      loadSharedMusic(false)
+    ]);
 
-    // Tự làm mới khi quay lại tab và định kỳ mỗi 20 giây
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) loadFromFirebase(true);
+      if (!document.hidden) {
+        loadFromFirebase(true);
+        loadSharedMusic(true);
+      }
     });
     setInterval(() => {
-      if (!document.hidden) loadFromFirebase(true);
+      if (!document.hidden) {
+        loadFromFirebase(true);
+        loadSharedMusic(true);
+      }
     }, 20000);
   }
 
