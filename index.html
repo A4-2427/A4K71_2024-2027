@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cuốn Sách Kỷ Niệm - A4 (2024-2027)</title>
+<title>Cuốn Sách Kỷ Niệm</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
 
@@ -15,7 +15,8 @@
 
   body {
     background: #2c241b;
-    background-image: radial-gradient(ellipse at center, #3d3226 0%, #1a1510 70%);
+    background-image:
+      radial-gradient(ellipse at center, #3d3226 0%, #1a1510 70%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -24,81 +25,46 @@
     font-family: 'Patrick Hand', cursive;
     color: #e8dcc8;
     overflow-x: hidden;
-    padding: 18px 12px 32px;
+    padding: 20px;
   }
 
   h1 {
     font-family: 'Patrick Hand', cursive;
-    font-size: 3.1rem;
+    font-size: 3.4rem;
     font-weight: normal;
     letter-spacing: 2px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     text-shadow: 0 2px 8px rgba(0,0,0,0.5);
     color: #f0e6d2;
-    text-align: center;
   }
 
   .subtitle {
     opacity: 0.85;
     margin-bottom: 10px;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     letter-spacing: 0.5px;
     text-align: center;
   }
 
-  .sync-status {
-    font-size: 1.05rem;
-    padding: 4px 14px;
-    border-radius: 999px;
-    background: rgba(0,0,0,0.28);
-    border: 1px solid rgba(201, 184, 150, 0.35);
+  .status-line {
+    font-size: 1.15rem;
+    opacity: 0.85;
     margin-bottom: 22px;
-    color: #e8dcc8;
-    transition: all 0.25s;
+    min-height: 1.4em;
+    text-align: center;
   }
-
-  .sync-status.ok { color: #b7e4c7; border-color: rgba(116, 198, 157, 0.5); }
-  .sync-status.busy { color: #ffe69c; border-color: rgba(255, 214, 102, 0.5); }
-  .sync-status.err { color: #f5b7b1; border-color: rgba(231, 76, 60, 0.5); }
 
   /* ===== BOOK ===== */
   .book-wrapper {
-    perspective: 2200px;
-    margin-bottom: 28px;
-    display: flex;
-    justify-content: center;
-    width: 100%;
+    perspective: 2000px;
+    margin-bottom: 40px;
   }
 
   .book {
-    width: 740px;
-    height: 500px;
+    width: 720px;
+    height: 480px;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
-  }
-
-  .book.closed {
-    transform: translateX(-25%);
-  }
-
-  .book-spine {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    width: 14px;
-    height: 100%;
-    transform: translateX(-50%);
-    background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.25));
-    z-index: 200;
-    pointer-events: none;
-    border-radius: 2px;
-    opacity: 0;
-    transition: opacity 0.5s;
-  }
-
-  .book:not(.closed) .book-spine {
-    opacity: 1;
   }
 
   .page {
@@ -109,7 +75,7 @@
     left: 50%;
     transform-origin: left center;
     transform-style: preserve-3d;
-    transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
     cursor: pointer;
   }
 
@@ -122,15 +88,14 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
     background: #f4ecd8;
     background-image:
-      linear-gradient(90deg, rgba(0,0,0,0.05) 0%, transparent 10%),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      linear-gradient(90deg, rgba(0,0,0,0.03) 0%, transparent 8%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
     border: 1px solid #c9b896;
     box-shadow:
-      inset 0 0 40px rgba(139, 119, 80, 0.14),
-      4px 0 14px rgba(0,0,0,0.28);
+      inset 0 0 40px rgba(139, 119, 80, 0.15),
+      4px 0 12px rgba(0,0,0,0.25);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -141,10 +106,6 @@
   .page-face.back {
     transform: rotateY(180deg);
     background: #efe6d0;
-    color: #7d684c;
-    flex-direction: column;
-    padding: 24px;
-    text-align: center;
   }
 
   /* Cover */
@@ -153,16 +114,15 @@
     background-image: linear-gradient(135deg, #6b4a3a 0%, #3e2a22 100%);
     color: #f0e6d2;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     border: 8px solid #3a2a20;
     box-shadow:
-      inset 0 0 60px rgba(0,0,0,0.45),
-      0 0 0 2px #8b6f47,
-      10px 12px 26px rgba(0,0,0,0.45);
+      inset 0 0 60px rgba(0,0,0,0.4),
+      0 0 0 2px #8b6f47;
   }
 
   .cover-title {
-    font-size: 3rem;
+    font-size: 3.1rem;
     text-align: center;
     letter-spacing: 3px;
   }
@@ -172,102 +132,46 @@
     opacity: 0.9;
   }
 
-  .cover-badge {
-    margin-top: 8px;
-    font-size: 1.15rem;
-    padding: 4px 14px;
-    border: 1px solid rgba(240,230,210,0.5);
-    border-radius: 999px;
-    opacity: 0.85;
-  }
-
-  /* Polaroid media card */
+  /* Media */
   .media-container {
     width: 100%;
     height: 100%;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 16px 16px 26px;
+    justify-content: center;
+    padding: 18px;
     position: relative;
   }
 
-  .polaroid {
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-    background: #fff;
-    padding: 8px 8px 10px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.22);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    border-radius: 2px;
-  }
-
-  .polaroid-frame {
-    flex: 1;
-    min-height: 0;
-    background: #f5f0e6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  .polaroid-frame img,
-  .polaroid-frame video {
+  .media-container img,
+  .media-container video {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    display: block;
+    border: 6px solid #fff;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+    background: #fff;
   }
-
-  .meta-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .meta-inputs input {
-    border: none;
-    border-bottom: 1px dashed #d6cab4;
-    background: transparent;
-    font-family: 'Patrick Hand', cursive;
-    color: #4a3c2c;
-    outline: none;
-    width: 100%;
-    padding: 2px 4px;
-  }
-
-  .meta-inputs input:focus {
-    border-bottom-color: #8b6f47;
-    background: #fbf8f1;
-  }
-
-  .note-input { font-size: 1.12rem; }
-  .date-input { font-size: 0.95rem; color: #7d684c !important; }
 
   .page-number {
     position: absolute;
-    bottom: 6px;
-    right: 14px;
-    font-size: 1.05rem;
+    bottom: 12px;
+    right: 16px;
+    font-size: 1.25rem;
     color: #8b7355;
   }
 
   .delete-btn {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 28px;
-    height: 28px;
-    background: rgba(120, 40, 40, 0.88);
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: rgba(120, 40, 40, 0.85);
     color: #f0e6d2;
-    border: 2px solid #d48c8c;
+    border: 2px solid #c97b7b;
     border-radius: 50%;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-family: Arial, sans-serif;
     cursor: pointer;
     display: flex;
@@ -286,38 +190,23 @@
   /* Controls */
   .controls {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     align-items: center;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
+    margin-bottom: 20px;
   }
 
-  .actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-  }
-
-  button, .btn-label {
+  button {
     background: #5c4033;
     color: #f0e6d2;
     border: 2px solid #8b6f47;
-    padding: 9px 18px;
+    padding: 10px 22px;
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.22rem;
+    font-size: 1.35rem;
     cursor: pointer;
-    transition: all 0.2s;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    user-select: none;
+    transition: all 0.25s;
   }
 
-  button:hover, .btn-label:hover {
+  button:hover {
     background: #6e4f3e;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
@@ -332,110 +221,50 @@
   .upload-btn {
     background: #3d5a40;
     border-color: #6b8f71;
+    color: #f0e6d2;
   }
 
-  .upload-btn:hover { background: #4a6e4d; }
-
-  .music-btn {
-    background: #3b4d5e;
-    border-color: #6c8aa3;
+  .upload-btn:hover {
+    background: #4a6e4d;
   }
 
-  .music-btn:hover { background: #496075; }
-
-  .sfx-btn {
-    background: #4e4234;
-    border-color: #8b7355;
+  input[type="file"] {
+    display: none;
   }
-
-  .danger-btn {
-    background: #5c3030;
-    border-color: #8b4747;
-  }
-
-  .danger-btn:hover { background: #733c3c; }
-
-  input[type="file"] { display: none; }
 
   .page-info {
-    font-size: 1.28rem;
-    opacity: 0.92;
-    min-width: 130px;
+    font-size: 1.35rem;
+    opacity: 0.9;
+    min-width: 140px;
     text-align: center;
   }
 
   .empty-msg {
     text-align: center;
-    padding: 28px;
+    padding: 40px;
     color: #8b7355;
-    font-size: 1.35rem;
-  }
-
-  /* Custom modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 11, 8, 0.72);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: 16px;
-  }
-
-  .modal-backdrop.open { display: flex; }
-
-  .modal-box {
-    background: #f4ecd8;
-    color: #3d2e22;
-    border: 3px solid #8b6f47;
-    border-radius: 10px;
-    padding: 24px;
-    max-width: 380px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
-  }
-
-  .modal-box p {
-    font-size: 1.35rem;
-    margin-bottom: 18px;
-  }
-
-  .modal-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
+    font-size: 1.4rem;
   }
 
   @media (max-width: 780px) {
     .book {
-      width: 94vw;
-      height: 68vw;
-      max-height: 440px;
-      min-height: 290px;
+      width: 92vw;
+      height: 62vw;
+      max-height: 420px;
     }
-    h1 { font-size: 2.3rem; }
-    .subtitle { font-size: 1.1rem; }
-    .cover-title { font-size: 2rem; }
-    .cover-sub { font-size: 1.05rem; }
-    button, .btn-label { font-size: 1.05rem; padding: 8px 14px; }
-    .media-container { padding: 10px 10px 22px; }
-    .note-input { font-size: 0.98rem; }
-    .date-input { font-size: 0.85rem; }
+    h1 { font-size: 2.7rem; }
+    .cover-title { font-size: 2.4rem; }
   }
 </style>
 </head>
 <body>
 
-  <h1>Kỷ Niệm A4</h1>
-  <p class="subtitle">Những trang giấy cũ chứa đựng khoảnh khắc đẹp (2024 – 2027)</p>
-  <div class="sync-status" id="syncStatus">Đang kết nối kho kỷ niệm chung...</div>
+  <h1>Kỷ Niệm</h1>
+  <p class="subtitle">Những trang giấy cũ chứa đựng những khoảnh khắc đẹp</p>
+  <p class="status-line" id="statusLine">Đang tải album...</p>
 
   <div class="book-wrapper">
-    <div class="book closed" id="book">
-      <div class="book-spine"></div>
-    </div>
+    <div class="book" id="book"></div>
   </div>
 
   <div class="controls">
@@ -444,354 +273,210 @@
     <button id="nextBtn" onclick="nextPage()">Trang sau →</button>
   </div>
 
-  <div class="actions">
-    <label class="btn-label upload-btn">
+  <div>
+    <label class="upload-btn" style="display:inline-block; padding:10px 22px; cursor:pointer; font-family:'Patrick Hand',cursive; font-size:1.35rem;">
       + Thêm ảnh / video
       <input type="file" id="fileInput" accept="image/*,video/*" multiple>
     </label>
-    <button class="sfx-btn" id="sfxBtn" onclick="toggleSfx()">🔊 Tiếng lật trang</button>
-    <label class="btn-label music-btn" id="musicUploadLabel">
-      🎵 Chọn nhạc nền
-      <input type="file" id="musicInput" accept="audio/*">
-    </label>
-    <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()" style="display:none;">▶ Phát nhạc</button>
-    <button onclick="loadSharedAlbum(true)">↻ Làm mới</button>
-    <button class="danger-btn" onclick="confirmClearAll()">Xóa tất cả</button>
-  </div>
-
-  <audio id="bgMusic" loop></audio>
-
-  <div class="modal-backdrop" id="confirmModal">
-    <div class="modal-box">
-      <p id="confirmMessage">Bạn có chắc muốn thực hiện?</p>
-      <div class="modal-actions">
-        <button id="confirmCancelBtn">Hủy</button>
-        <button id="confirmOkBtn" class="danger-btn">Đồng ý</button>
-      </div>
-    </div>
+    <button onclick="clearAll()" style="margin-left:12px; background:#5c3030; border-color:#8b4747;">Xóa tất cả</button>
   </div>
 
 <script>
-  // ===== CẤU HÌNH CLOUDINARY & FIREBASE CỦA LỚP =====
-  // Nếu tải ảnh báo lỗi preset/cloud name, hãy thử đảo vị trí cloudName và uploadPreset ở 2 dòng dưới.
   const CLOUD_CONFIG = {
     cloudName: 'a4-2427',
     uploadPreset: 'sgg7a8fv',
     firebaseUrl: 'https://a42427-80765-default-rtdb.asia-southeast1.firebasedatabase.app'
   };
-
-  const ALBUM_ENDPOINT = `${CLOUD_CONFIG.firebaseUrl.replace(/\/$/, '')}/memories.json`;
+  const DB_ENDPOINT = `${CLOUD_CONFIG.firebaseUrl.replace(/\/$/, '')}/memories.json`;
+  const CACHE_KEY = 'ky_niem_book_cache_v1';
 
   let mediaList = [];
   let currentPage = 0;
   let totalPages = 1;
-  let sfxEnabled = true;
-  let audioCtx = null;
+  let activePair = null; // { cloudName, uploadPreset } sau khi xác thực lần đầu
   let isUploading = false;
-  let isEditingInput = false;
-  let saveNoteTimer = null;
 
   const book = document.getElementById('book');
   const fileInput = document.getElementById('fileInput');
-  const musicInput = document.getElementById('musicInput');
-  const bgMusic = document.getElementById('bgMusic');
-  const musicToggleBtn = document.getElementById('musicToggleBtn');
-  const sfxBtn = document.getElementById('sfxBtn');
   const pageInfo = document.getElementById('pageInfo');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
-  const syncStatus = document.getElementById('syncStatus');
+  const statusLine = document.getElementById('statusLine');
 
-  // ===== TRẠNG THÁI ĐỒNG BỘ =====
-  function setStatus(text, type = '') {
-    syncStatus.textContent = text;
-    syncStatus.className = `sync-status ${type}`;
+  function setStatus(msg) {
+    statusLine.textContent = msg;
   }
 
-  // ===== ÂM THANH LẬT GIẤY (Web Audio API) =====
-  function playFlipSound() {
-    if (!sfxEnabled) return;
+  function saveCache() {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(mediaList)); } catch (_) {}
+  }
+
+  function loadCache() {
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const bufferSize = Math.floor(audioCtx.sampleRate * 0.14);
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
-      }
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = 1100;
-      filter.Q.value = 0.8;
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      noise.start();
-    } catch (_) {}
+      const raw = localStorage.getItem(CACHE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) { return []; }
   }
 
-  function toggleSfx() {
-    sfxEnabled = !sfxEnabled;
-    sfxBtn.textContent = sfxEnabled ? '🔊 Tiếng lật trang' : '🔇 Tắt tiếng lật';
-  }
-
-  // ===== HỘP THOẠI XÁC NHẬN =====
-  function showConfirm(message) {
-    return new Promise((resolve) => {
-      const modal = document.getElementById('confirmModal');
-      const msg = document.getElementById('confirmMessage');
-      const ok = document.getElementById('confirmOkBtn');
-      const cancel = document.getElementById('confirmCancelBtn');
-      msg.textContent = message;
-      modal.classList.add('open');
-      const cleanup = (result) => {
-        modal.classList.remove('open');
-        ok.onclick = null;
-        cancel.onclick = null;
-        resolve(result);
-      };
-      ok.onclick = () => cleanup(true);
-      cancel.onclick = () => cleanup(false);
+  async function tryUploadPair(file, resourceType, cloudName, uploadPreset) {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', uploadPreset);
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`, {
+      method: 'POST',
+      body: fd
     });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
   }
 
-  // ===== LƯU DỰ PHÒNG CỤC BỘ (localStorage) =====
-  function saveLocalCache() {
-    try {
-      localStorage.setItem('a4_kyniem_cache', JSON.stringify(mediaList));
-    } catch (_) {}
-  }
-
-  function loadLocalCache() {
-    try {
-      const raw = localStorage.getItem('a4_kyniem_cache');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch (_) {}
-    return [];
-  }
-
-  // ===== ĐỒNG BỘ FIREBASE =====
-  async function loadSharedAlbum(manual = false) {
-    if (isUploading || isEditingInput) return;
-    if (manual) setStatus('Đang tải kỷ niệm mới nhất...', 'busy');
-    try {
-      const res = await fetch(ALBUM_ENDPOINT, { cache: 'no-store' });
-      if (!res.ok) throw new Error('Không đọc được Firebase');
-      const data = await res.json();
-      let remoteItems = [];
-      if (Array.isArray(data)) {
-        remoteItems = data.filter(Boolean);
-      } else if (data && typeof data === 'object') {
-        remoteItems = Object.values(data).filter(Boolean);
-      }
-
-      const changed = JSON.stringify(remoteItems) !== JSON.stringify(mediaList);
-      if (changed || manual) {
-        mediaList = remoteItems;
-        saveLocalCache();
-        buildBook();
-      }
-      setStatus(`Đã đồng bộ (${mediaList.length} kỷ niệm)`, 'ok');
-    } catch (err) {
-      console.warn('Lỗi tải Firebase:', err);
-      if (mediaList.length === 0) {
-        mediaList = loadLocalCache();
-        buildBook();
-      }
-      setStatus('Đang xem bản lưu tạm trên máy (lỗi mạng/quyền đọc)', 'err');
-    }
-  }
-
-  async function saveSharedAlbum() {
-    saveLocalCache();
-    setStatus('Đang lưu lên kho chung...', 'busy');
-    try {
-      const res = await fetch(ALBUM_ENDPOINT, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(mediaList)
-      });
-      if (!res.ok) throw new Error('Không ghi được Firebase');
-      setStatus(`Đã lưu & chia sẻ (${mediaList.length} kỷ niệm)`, 'ok');
-    } catch (err) {
-      console.error('Lỗi ghi Firebase:', err);
-      setStatus('Lưu lên kho chung thất bại (kiểm tra Rules Firebase)', 'err');
-    }
-  }
-
-  // ===== UPLOAD CLOUDINARY =====
-  async function uploadToCloudinary(file) {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('upload_preset', CLOUD_CONFIG.uploadPreset);
+  async function uploadToCloud(file) {
     const resourceType = file.type.startsWith('video') ? 'video' : 'image';
-    const url = `https://api.cloudinary.com/v1_1/${CLOUD_CONFIG.cloudName}/${resourceType}/upload`;
-    const res = await fetch(url, { method: 'POST', body: formData });
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData?.error?.message || 'Upload Cloudinary thất bại');
+    const candidates = activePair
+      ? [activePair]
+      : [
+          { cloudName: CLOUD_CONFIG.cloudName, uploadPreset: CLOUD_CONFIG.uploadPreset },
+          { cloudName: CLOUD_CONFIG.uploadPreset, uploadPreset: CLOUD_CONFIG.cloudName }
+        ];
+
+    let lastErr = 'Upload thất bại';
+    for (const pair of candidates) {
+      const r = await tryUploadPair(file, resourceType, pair.cloudName, pair.uploadPreset);
+      if (r.ok && r.data.secure_url) {
+        activePair = pair;
+        return { type: resourceType, url: r.data.secure_url, name: file.name };
+      }
+      lastErr = r.data?.error?.message || `HTTP ${r.status}`;
     }
-    const data = await res.json();
-    return {
-      id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-      type: resourceType,
-      url: data.secure_url,
-      name: file.name,
-      note: '',
-      date: new Date().toISOString().slice(0, 10)
-    };
+    throw new Error(lastErr);
+  }
+
+  async function syncToFirebase() {
+    saveCache();
+    const res = await fetch(DB_ENDPOINT, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(mediaList)
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error(`Firebase ${res.status}: ${txt.slice(0, 80)}`);
+    }
+  }
+
+  async function loadFromFirebase(silent = false) {
+    if (isUploading) return;
+    try {
+      const res = await fetch(DB_ENDPOINT, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const items = Array.isArray(data)
+        ? data.filter(Boolean)
+        : (data && typeof data === 'object' ? Object.values(data).filter(Boolean) : []);
+      if (JSON.stringify(items) !== JSON.stringify(mediaList)) {
+        mediaList = items;
+        saveCache();
+        buildBook();
+      }
+      if (!silent) setStatus(`Đã đồng bộ (${mediaList.length} ảnh/video)`);
+    } catch (err) {
+      if (mediaList.length === 0) {
+        mediaList = loadCache();
+        buildBook();
+      }
+      setStatus(`Chưa đọc được Firebase (${err.message})`);
+    }
   }
 
   fileInput.addEventListener('change', async (e) => {
     const files = Array.from(e.target.files);
     if (!files.length) return;
     isUploading = true;
-    let uploadedCount = 0;
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      setStatus(`Đang tải ${i + 1}/${files.length}: ${file.name}...`, 'busy');
+      setStatus(`Đang tải ${i + 1}/${files.length}: ${file.name}...`);
       try {
-        const item = await uploadToCloudinary(file);
+        const item = await uploadToCloud(file);
         mediaList.push(item);
-        uploadedCount++;
+        buildBook();
+        await syncToFirebase();
+        setStatus(`Đã tải & chia sẻ (${mediaList.length} ảnh/video)`);
       } catch (err) {
-        console.error(err);
-        setStatus(`Lỗi tải "${file.name}": ${err.message}`, 'err');
-        await new Promise(r => setTimeout(r, 2200));
+        setStatus(`Lỗi tải ${file.name}: ${err.message}`);
       }
     }
 
     isUploading = false;
     fileInput.value = '';
-    if (uploadedCount > 0) {
-      buildBook();
-      await saveSharedAlbum();
-    }
   });
 
-  // ===== SỬA GHI CHÚ / NGÀY =====
-  function updateMeta(index, field, value) {
-    if (!mediaList[index]) return;
-    mediaList[index][field] = value;
-    clearTimeout(saveNoteTimer);
-    saveNoteTimer = setTimeout(() => {
-      saveSharedAlbum();
-    }, 800);
-  }
-
-  // ===== XÓA 1 TRANG / XÓA TẤT CẢ =====
-  async function deleteMedia(index) {
-    const ok = await showConfirm('Bạn muốn xóa kỷ niệm này khỏi album chung của lớp?');
-    if (!ok) return;
-    mediaList.splice(index, 1);
-    if (currentPage > mediaList.length) currentPage = mediaList.length;
-    buildBook();
-    await saveSharedAlbum();
-  }
-
-  async function confirmClearAll() {
-    if (mediaList.length === 0) return;
-    const ok = await showConfirm('Cảnh báo: Xóa hết kỷ niệm trên sách của CẢ LỚP?');
-    if (!ok) return;
+  async function clearAll() {
+    if (!confirm('Bạn có chắc muốn xóa hết kỷ niệm?')) return;
     mediaList = [];
     currentPage = 0;
     buildBook();
-    await saveSharedAlbum();
-  }
-
-  // ===== NHẠC NỀN (CỤC BỘ) =====
-  musicInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    bgMusic.src = url;
-    musicToggleBtn.style.display = 'inline-flex';
-    bgMusic.play().then(() => {
-      musicToggleBtn.textContent = '⏸ Tạm dừng nhạc';
-    }).catch(() => {
-      musicToggleBtn.textContent = '▶ Phát nhạc';
-    });
-    musicInput.value = '';
-  });
-
-  function toggleMusic() {
-    if (bgMusic.paused) {
-      bgMusic.play();
-      musicToggleBtn.textContent = '⏸ Tạm dừng nhạc';
-    } else {
-      bgMusic.pause();
-      musicToggleBtn.textContent = '▶ Phát nhạc';
+    try {
+      await syncToFirebase();
+      setStatus('Đã xóa hết trên album chung');
+    } catch (err) {
+      setStatus(`Lỗi xóa trên Firebase: ${err.message}`);
     }
   }
 
-  // ===== DỰNG CUỐN SÁCH =====
-  function escapeAttr(str) {
-    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  async function deleteMedia(index) {
+    if (!confirm('Bạn muốn xóa ảnh/video này?')) return;
+    mediaList.splice(index, 1);
+    if (currentPage > mediaList.length) currentPage = mediaList.length;
+    buildBook();
+    try {
+      await syncToFirebase();
+      setStatus(`Đã cập nhật (${mediaList.length} ảnh/video)`);
+    } catch (err) {
+      setStatus(`Lỗi cập nhật Firebase: ${err.message}`);
+    }
+  }
+
+  function escapeAttr(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
 
   function buildBook() {
-    const spine = book.querySelector('.book-spine');
     book.innerHTML = '';
-    if (spine) book.appendChild(spine);
-
     totalPages = mediaList.length + 1;
 
-    // Bìa sách
     const cover = document.createElement('div');
     cover.className = 'page cover';
     cover.dataset.index = 0;
     cover.innerHTML = `
       <div class="page-face front">
-        <div class="cover-title">Kỷ Niệm A4</div>
-        <div class="cover-sub">Niên khóa 2024 – 2027</div>
-        <div class="cover-badge">${mediaList.length} tấm ảnh / video</div>
+        <div class="cover-title">Kỷ Niệm</div>
+        <div class="cover-sub">Những khoảnh khắc đáng nhớ</div>
+        <div style="margin-top:18px; font-size:1.2rem; opacity:0.75;">
+          ${mediaList.length} tấm ảnh / video
+        </div>
       </div>
       <div class="page-face back">
-        <div class="empty-msg">
-          ${mediaList.length === 0 ? 'Chưa có ảnh nào.<br>Bấm "+ Thêm ảnh / video" để mở đầu cuốn sách!' : 'Lật trang để xem những khoảnh khắc của lớp mình...'}
-        </div>
+        <div class="empty-msg">Mở sách để xem...</div>
       </div>
     `;
     book.appendChild(cover);
 
-    // Các trang kỷ niệm
     mediaList.forEach((item, index) => {
       const page = document.createElement('div');
       page.className = 'page';
       page.dataset.index = index + 1;
-
-      const mediaHTML = item.type === 'video'
-        ? `<video src="${escapeAttr(item.url)}" controls playsinline></video>`
-        : `<img src="${escapeAttr(item.url)}" alt="${escapeAttr(item.name)}" loading="lazy">`;
+      const mediaTag = item.type === 'video'
+        ? `<video src="${escapeAttr(item.url)}" controls playsinline style="max-width:100%;max-height:100%;"></video>`
+        : `<img src="${escapeAttr(item.url)}" alt="${escapeAttr(item.name)}">`;
 
       page.innerHTML = `
         <div class="page-face front">
           <div class="media-container">
-            <div class="polaroid">
-              <div class="polaroid-frame">${mediaHTML}</div>
-              <div class="meta-inputs" onclick="event.stopPropagation()">
-                <input class="note-input" type="text" placeholder="Viết ghi chú cho kỷ niệm này..."
-                  value="${escapeAttr(item.note)}"
-                  onfocus="isEditingInput=true" onblur="isEditingInput=false"
-                  oninput="updateMeta(${index}, 'note', this.value)">
-                <input class="date-input" type="date"
-                  value="${escapeAttr(item.date)}"
-                  onfocus="isEditingInput=true" onblur="isEditingInput=false"
-                  onchange="updateMeta(${index}, 'date', this.value)">
-              </div>
-            </div>
+            ${mediaTag}
             <span class="page-number">${index + 1}</span>
-            <button class="delete-btn" onclick="event.stopPropagation(); deleteMedia(${index})" title="Xóa trang này">×</button>
+            <button class="delete-btn" onclick="event.stopPropagation(); deleteMedia(${index})" title="Xóa ảnh/video này">×</button>
           </div>
         </div>
         <div class="page-face back">
@@ -818,24 +503,17 @@
       }
     });
 
-    book.classList.toggle('closed', currentPage === 0);
-
-    if (currentPage === 0) {
-      pageInfo.textContent = 'Trang bìa';
-    } else if (currentPage > mediaList.length) {
-      pageInfo.textContent = 'Hết sách';
-    } else {
-      pageInfo.textContent = `Trang ${currentPage} / ${mediaList.length}`;
-    }
+    if (currentPage === 0) pageInfo.textContent = 'Trang bìa';
+    else if (currentPage > mediaList.length) pageInfo.textContent = 'Hết sách';
+    else pageInfo.textContent = `Trang ${currentPage} / ${mediaList.length}`;
 
     prevBtn.disabled = currentPage === 0;
     nextBtn.disabled = currentPage >= totalPages || mediaList.length === 0;
   }
 
   function nextPage() {
-    if (currentPage < totalPages && mediaList.length > 0) {
+    if (currentPage < totalPages) {
       currentPage++;
-      playFlipSound();
       updateBookState();
     }
   }
@@ -843,19 +521,17 @@
   function prevPage() {
     if (currentPage > 0) {
       currentPage--;
-      playFlipSound();
       updateBookState();
     }
   }
 
   document.addEventListener('keydown', (e) => {
-    if (document.activeElement.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight') nextPage();
     if (e.key === 'ArrowLeft') prevPage();
   });
 
   book.addEventListener('click', (e) => {
-    if (e.target.closest('.delete-btn') || e.target.closest('.meta-inputs') || e.target.tagName === 'VIDEO') return;
+    if (e.target.closest('.delete-btn') || e.target.tagName === 'VIDEO') return;
     const page = e.target.closest('.page');
     if (!page) return;
     const idx = parseInt(page.dataset.index, 10);
@@ -863,17 +539,16 @@
     else if (idx === currentPage - 1) prevPage();
   });
 
-  // Tự đồng bộ định kỳ và khi quay lại tab
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) loadSharedAlbum(false);
+    if (!document.hidden) loadFromFirebase(true);
   });
   setInterval(() => {
-    if (!document.hidden) loadSharedAlbum(false);
-  }, 20000);
+    if (!document.hidden) loadFromFirebase(true);
+  }, 25000);
 
-  // Khởi động
+  mediaList = loadCache();
   buildBook();
-  loadSharedAlbum(false);
+  loadFromFirebase(false);
 </script>
 </body>
 </html>
