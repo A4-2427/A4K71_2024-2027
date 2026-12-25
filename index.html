@@ -3,178 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cuốn Sách Kỷ Niệm</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<title>Cuốn Sách Kỷ Niệm - A4 (2024-2027)</title>
 <style>
-  /* ===== RESET CHUẨN ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  :root {
-    --bg-dark: #1f1914;
-    --bg-center: #3d3125;
-    --paper-front: #f5ede0;
-    --paper-back: #ece1cb;
-    --paper-border: #c9b896;
-    --ink: #3c2f23;
-    --ink-muted: #7a6650;
-    --leather: #5a3c2f;
-    --leather-dark: #38241b;
-    --gold: #c9a66b;
-    --accent-green: #3d5a40;
-    --accent-red: #6e3232;
   }
 
   body {
-    background: var(--bg-dark);
-    background-image:
-      radial-gradient(ellipse at 50% 35%, var(--bg-center) 0%, var(--bg-dark) 75%);
+    background: #2c241b;
+    background-image: radial-gradient(ellipse at center, #3d3226 0%, #1a1510 70%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     font-family: 'Patrick Hand', cursive;
-    color: #efe5d4;
+    color: #e8dcc8;
     overflow-x: hidden;
-    padding: 20px 12px 36px;
-  }
-
-  /* ===== HEADER ===== */
-  header {
-    text-align: center;
-    margin-bottom: 18px;
-    width: 100%;
-    max-width: 820px;
+    padding: 18px 12px 32px;
   }
 
   h1 {
-    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    font-family: 'Patrick Hand', cursive;
+    font-size: 3.1rem;
     font-weight: normal;
     letter-spacing: 2px;
-    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
-    color: #f3e8d5;
-    line-height: 1.1;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    color: #f0e6d2;
+    text-align: center;
   }
 
   .subtitle {
     opacity: 0.85;
-    font-size: clamp(1rem, 2.5vw, 1.3rem);
-    margin-top: 4px;
-    color: #dfd0b8;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    text-align: center;
   }
 
-  /* ===== THANH CÔNG CỤ TRÊN (ÂM THANH & NHẠC NỀN) ===== */
-  .top-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 18px;
-    width: 100%;
-    max-width: 820px;
-  }
-
-  .tool-pill {
-    background: rgba(90, 60, 47, 0.72);
-    border: 1.5px solid #8b6f47;
-    color: #f3e8d5;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-family: 'Patrick Hand', cursive;
+  .sync-status {
     font-size: 1.05rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s ease;
-    backdrop-filter: blur(4px);
-    user-select: none;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(201, 184, 150, 0.35);
+    margin-bottom: 22px;
+    color: #e8dcc8;
+    transition: all 0.25s;
   }
 
-  .tool-pill:hover {
-    background: rgba(110, 76, 59, 0.92);
-    transform: translateY(-1px);
-  }
+  .sync-status.ok { color: #b7e4c7; border-color: rgba(116, 198, 157, 0.5); }
+  .sync-status.busy { color: #ffe69c; border-color: rgba(255, 214, 102, 0.5); }
+  .sync-status.err { color: #f5b7b1; border-color: rgba(231, 76, 60, 0.5); }
 
-  .tool-pill.active {
-    background: var(--accent-green);
-    border-color: #7ea383;
-  }
-
-  .tool-pill svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
-
-  /* ===== SÂN KHẤU SÁCH 3D ===== */
-  .book-stage {
-    width: 100%;
-    max-width: 840px;
+  /* ===== BOOK ===== */
+  .book-wrapper {
+    perspective: 2200px;
+    margin-bottom: 28px;
     display: flex;
     justify-content: center;
-    align-items: center;
-    perspective: 2200px;
-    margin: 8px 0 22px;
-    min-height: 460px;
+    width: 100%;
   }
 
   .book {
     width: 740px;
-    height: 470px;
+    height: 500px;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
   }
 
-  /* Khi đang ở trang bìa, dịch sách sang trái để căn giữa bìa */
-  .book.closed-front {
+  .book.closed {
     transform: translateX(-25%);
   }
 
-  /* Khi lật hết sang bìa sau, dịch sách sang phải để căn giữa */
-  .book.closed-back {
-    transform: translateX(25%);
-  }
-
-  /* Bóng đổ dưới cuốn sách */
-  .book::after {
-    content: '';
-    position: absolute;
-    bottom: -18px;
-    left: 5%;
-    right: 5%;
-    height: 22px;
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* Gáy sách ở giữa */
   .book-spine {
     position: absolute;
-    top: -4px;
-    bottom: -4px;
     left: 50%;
-    width: 18px;
+    top: 0;
+    width: 14px;
+    height: 100%;
     transform: translateX(-50%);
-    background: linear-gradient(90deg, #2a1a13 0%, #5a3c2f 35%, #3a261c 50%, #5a3c2f 65%, #2a1a13 100%);
-    border-radius: 4px;
-    z-index: 1;
-    box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.25));
+    z-index: 200;
     pointer-events: none;
-    opacity: 1;
-    transition: opacity 0.4s;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.5s;
   }
 
-  /* ===== TỪNG TỜ GIẤY ===== */
+  .book:not(.closed) .book-spine {
+    opacity: 1;
+  }
+
   .page {
     position: absolute;
     width: 50%;
@@ -183,7 +109,7 @@
     left: 50%;
     transform-origin: left center;
     transform-style: preserve-3d;
-    transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
     cursor: pointer;
   }
 
@@ -197,1104 +123,693 @@
     height: 100%;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    background: var(--paper-front);
+    background: #f4ecd8;
     background-image:
-      linear-gradient(90deg, rgba(60, 42, 24, 0.14) 0%, rgba(60, 42, 24, 0.03) 6%, transparent 14%),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-    border: 1px solid var(--paper-border);
+      linear-gradient(90deg, rgba(0,0,0,0.05) 0%, transparent 10%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+    border: 1px solid #c9b896;
     box-shadow:
-      inset 0 0 36px rgba(139, 119, 80, 0.16),
-      4px 2px 14px rgba(0, 0, 0, 0.25);
+      inset 0 0 40px rgba(139, 119, 80, 0.14),
+      4px 0 14px rgba(0,0,0,0.28);
     display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 2px 10px 10px 2px;
-  }
-
-  .page-face.front {
-    z-index: 2;
-  }
-
-  .page-face.back {
-    transform: rotateY(180deg);
-    background: var(--paper-back);
-    background-image:
-      linear-gradient(270deg, rgba(60, 42, 24, 0.14) 0%, rgba(60, 42, 24, 0.03) 6%, transparent 14%),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-    border-radius: 10px 2px 2px 10px;
-  }
-
-  /* ===== BÌA TRƯỚC & BÌA SAU ===== */
-  .cover .page-face.front {
-    background: linear-gradient(135deg, #6b4938 0%, #3d281f 65%, #2e1d16 100%);
-    color: #f3e8d5;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    border: 8px solid #332119;
-    box-shadow:
-      inset 0 0 60px rgba(0, 0, 0, 0.45),
-      0 0 0 2px #8b6f47,
-      6px 8px 24px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  .page-face.front { z-index: 2; }
+  .page-face.back {
+    transform: rotateY(180deg);
+    background: #efe6d0;
+    color: #7d684c;
+    flex-direction: column;
     padding: 24px;
     text-align: center;
   }
 
-  .cover-frame {
-    border: 2px solid rgba(201, 166, 107, 0.55);
-    padding: 24px 18px;
-    width: 100%;
-    height: 100%;
-    display: flex;
+  /* Cover */
+  .cover .page-face.front {
+    background: #5c4033;
+    background-image: linear-gradient(135deg, #6b4a3a 0%, #3e2a22 100%);
+    color: #f0e6d2;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     gap: 10px;
-    border-radius: 6px;
-  }
-
-  .cover-ornament {
-    color: var(--gold);
-    font-size: 1.4rem;
-    letter-spacing: 6px;
-    opacity: 0.9;
+    border: 8px solid #3a2a20;
+    box-shadow:
+      inset 0 0 60px rgba(0,0,0,0.45),
+      0 0 0 2px #8b6f47,
+      10px 12px 26px rgba(0,0,0,0.45);
   }
 
   .cover-title {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: 3rem;
+    text-align: center;
     letter-spacing: 3px;
-    color: #f6ecd9;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   }
 
   .cover-sub {
-    font-size: clamp(1rem, 2vw, 1.3rem);
-    color: #e4d4b7;
-    opacity: 0.92;
+    font-size: 1.35rem;
+    opacity: 0.9;
   }
 
-  .cover-count {
-    margin-top: 14px;
-    font-size: 1.1rem;
-    color: var(--gold);
-    border-top: 1px dashed rgba(201, 166, 107, 0.5);
-    padding-top: 10px;
+  .cover-badge {
+    margin-top: 8px;
+    font-size: 1.15rem;
+    padding: 4px 14px;
+    border: 1px solid rgba(240,230,210,0.5);
+    border-radius: 999px;
+    opacity: 0.85;
   }
 
-  .cover-back .page-face.back {
-    background: linear-gradient(225deg, #5e4031 0%, #36231b 100%);
-    color: #e8dac2;
-    align-items: center;
-    justify-content: center;
-    border: 8px solid #2d1e17;
-    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
-    text-align: center;
-    padding: 20px;
-  }
-
-  /* ===== NỘI DUNG TRANG ẢNH / VIDEO (KIỂU POLAROID) ===== */
-  .media-page {
+  /* Polaroid media card */
+  .media-container {
     width: 100%;
     height: 100%;
-    padding: 16px 18px 28px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: space-between;
+    padding: 16px 16px 26px;
     position: relative;
   }
 
   .polaroid {
-    background: #fffdf8;
-    padding: 10px 10px 14px;
-    border-radius: 4px;
-    box-shadow: 0 6px 18px rgba(45, 30, 15, 0.22), 0 1px 3px rgba(0, 0, 0, 0.12);
-    border: 1px solid #e6dcc8;
+    width: 100%;
     flex: 1;
+    min-height: 0;
+    background: #fff;
+    padding: 8px 8px 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22);
     display: flex;
     flex-direction: column;
-    min-height: 0;
-    transform: rotate(-0.6deg);
-    transition: transform 0.25s ease;
+    gap: 6px;
+    border-radius: 2px;
   }
 
-  .page-face.back .polaroid {
-    transform: rotate(0.6deg);
-  }
-
-  .polaroid-media {
+  .polaroid-frame {
     flex: 1;
     min-height: 0;
-    background: #231c16;
+    background: #f5f0e6;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 2px;
   }
 
-  .polaroid-media img,
-  .polaroid-media video {
-    width: 100%;
-    height: 100%;
+  .polaroid-frame img,
+  .polaroid-frame video {
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
     display: block;
   }
 
-  .polaroid-meta {
-    margin-top: 8px;
+  .meta-inputs {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
 
-  .caption-input {
+  .meta-inputs input {
+    border: none;
+    border-bottom: 1px dashed #d6cab4;
+    background: transparent;
+    font-family: 'Patrick Hand', cursive;
+    color: #4a3c2c;
+    outline: none;
     width: 100%;
-    border: none;
-    border-bottom: 1px dashed #cbbba0;
-    background: transparent;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 1.12rem;
-    color: var(--ink);
     padding: 2px 4px;
-    outline: none;
-    text-align: center;
   }
 
-  .caption-input:focus {
+  .meta-inputs input:focus {
     border-bottom-color: #8b6f47;
-    background: rgba(201, 184, 150, 0.12);
+    background: #fbf8f1;
   }
 
-  .caption-input::placeholder {
-    color: #a6957f;
-  }
-
-  .date-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 0.92rem;
-    color: var(--ink-muted);
-  }
-
-  .date-input {
-    border: none;
-    background: transparent;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 0.95rem;
-    color: var(--ink-muted);
-    outline: none;
-    cursor: pointer;
-    text-align: center;
-  }
-
-  .date-input:hover,
-  .date-input:focus {
-    color: var(--ink);
-  }
-
-  /* Băng dính giấy vintage góc trên polaroid */
-  .washi-tape {
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%) rotate(-2deg);
-    width: 78px;
-    height: 20px;
-    background: rgba(227, 206, 168, 0.72);
-    border-left: 1px dashed rgba(139, 115, 85, 0.35);
-    border-right: 1px dashed rgba(139, 115, 85, 0.35);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-    pointer-events: none;
-    z-index: 5;
-  }
+  .note-input { font-size: 1.12rem; }
+  .date-input { font-size: 0.95rem; color: #7d684c !important; }
 
   .page-number {
     position: absolute;
     bottom: 6px;
-    font-size: 1rem;
-    color: var(--ink-muted);
-    pointer-events: none;
+    right: 14px;
+    font-size: 1.05rem;
+    color: #8b7355;
   }
 
-  .page-face.front .page-number {
-    right: 16px;
-  }
-
-  .page-face.back .page-number {
-    left: 16px;
-  }
-
-  /* Nút xóa từng trang */
   .delete-btn {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
     width: 28px;
     height: 28px;
-    background: rgba(118, 42, 42, 0.88);
-    color: #f6ecd9;
-    border: 1.5px solid #e0a3a3;
+    background: rgba(120, 40, 40, 0.88);
+    color: #f0e6d2;
+    border: 2px solid #d48c8c;
     border-radius: 50%;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-family: Arial, sans-serif;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 12;
+    z-index: 10;
     transition: all 0.2s;
     line-height: 1;
   }
 
-  .page-face.back .delete-btn {
-    right: auto;
-    left: 10px;
-  }
-
   .delete-btn:hover {
-    background: #a63232;
-    transform: scale(1.12);
+    background: #a33;
+    transform: scale(1.1);
   }
 
-  /* Trang trống / lời đề tựa */
-  .empty-state {
-    width: 100%;
-    height: 100%;
+  /* Controls */
+  .controls {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
-    text-align: center;
-    color: var(--ink-muted);
-    gap: 10px;
-  }
-
-  .empty-state h3 {
-    font-size: 1.5rem;
-    font-weight: normal;
-    color: var(--ink);
-  }
-
-  .empty-state p {
-    font-size: 1.12rem;
-    line-height: 1.5;
-  }
-
-  /* ===== ĐIỀU HƯỚNG & THANH TRƯỢT ===== */
-  .controls-panel {
-    width: 100%;
-    max-width: 720px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     gap: 14px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
-  .nav-row {
+  .actions {
     display: flex;
+    gap: 10px;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 12px;
   }
 
-  .btn {
-    background: var(--leather);
-    color: #f3e8d5;
+  button, .btn-label {
+    background: #5c4033;
+    color: #f0e6d2;
     border: 2px solid #8b6f47;
-    padding: 9px 20px;
-    border-radius: 10px;
+    padding: 9px 18px;
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.2rem;
+    font-size: 1.22rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.2s;
+    border-radius: 6px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    user-select: none;
   }
 
-  .btn:hover:not(:disabled) {
-    background: #6e4c3b;
+  button:hover, .btn-label:hover {
+    background: #6e4f3e;
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   }
 
-  .btn:disabled {
+  button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
     transform: none;
   }
 
-  .btn-add {
-    background: var(--accent-green);
-    border-color: #7ea383;
+  .upload-btn {
+    background: #3d5a40;
+    border-color: #6b8f71;
   }
 
-  .btn-add:hover:not(:disabled) {
-    background: #4b6e4e;
+  .upload-btn:hover { background: #4a6e4d; }
+
+  .music-btn {
+    background: #3b4d5e;
+    border-color: #6c8aa3;
   }
 
-  .btn-clear {
-    background: var(--accent-red);
-    border-color: #a66262;
+  .music-btn:hover { background: #496075; }
+
+  .sfx-btn {
+    background: #4e4234;
+    border-color: #8b7355;
   }
 
-  .btn-clear:hover:not(:disabled) {
-    background: #873d3d;
+  .danger-btn {
+    background: #5c3030;
+    border-color: #8b4747;
   }
+
+  .danger-btn:hover { background: #733c3c; }
+
+  input[type="file"] { display: none; }
 
   .page-info {
-    font-size: 1.2rem;
-    min-width: 135px;
+    font-size: 1.28rem;
+    opacity: 0.92;
+    min-width: 130px;
     text-align: center;
-    color: #efe2ca;
   }
 
-  .slider-wrap {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .page-slider {
-    flex: 1;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(201, 166, 107, 0.35);
-    outline: none;
-    cursor: pointer;
-  }
-
-  .page-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 2px solid #3a241b;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-  }
-
-  .page-slider::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 2px solid #3a241b;
-    cursor: pointer;
-  }
-
-  .storage-hint {
-    font-size: 0.96rem;
-    opacity: 0.72;
+  .empty-msg {
     text-align: center;
-    margin-top: 2px;
+    padding: 28px;
+    color: #8b7355;
+    font-size: 1.35rem;
   }
 
-  input[type="file"] {
-    display: none;
-  }
-
-  /* ===== MODAL XÁC NHẬN TÙY CHỈNH ===== */
+  /* Custom modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
     background: rgba(15, 11, 8, 0.72);
-    backdrop-filter: blur(3px);
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 999;
+    z-index: 1000;
     padding: 16px;
   }
 
-  .modal-backdrop.open {
-    display: flex;
-  }
+  .modal-backdrop.open { display: flex; }
 
   .modal-box {
-    background: var(--paper-front);
-    color: var(--ink);
+    background: #f4ecd8;
+    color: #3d2e22;
     border: 3px solid #8b6f47;
-    border-radius: 14px;
-    padding: 24px 26px;
+    border-radius: 10px;
+    padding: 24px;
     max-width: 380px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-  }
-
-  .modal-box h3 {
-    font-size: 1.6rem;
-    font-weight: normal;
-    margin-bottom: 8px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
   }
 
   .modal-box p {
-    font-size: 1.15rem;
-    color: var(--ink-muted);
-    margin-bottom: 20px;
+    font-size: 1.35rem;
+    margin-bottom: 18px;
   }
 
   .modal-actions {
     display: flex;
+    gap: 10px;
     justify-content: center;
-    gap: 12px;
   }
 
-  /* ===== TOAST THÔNG BÁO ===== */
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: rgba(45, 32, 23, 0.95);
-    color: #f6ecd9;
-    border: 1.5px solid var(--gold);
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 1.05rem;
-    opacity: 0;
-    transition: all 0.3s ease;
-    pointer-events: none;
-    z-index: 1000;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  /* ===== RESPONSIVE CHO ĐIỆN THOẠI ===== */
   @media (max-width: 780px) {
-    .book-stage {
-      min-height: 58vw;
-      margin: 4px 0 18px;
-    }
-
     .book {
       width: 94vw;
-      height: 62vw;
-      max-height: 410px;
+      height: 68vw;
+      max-height: 440px;
+      min-height: 290px;
     }
-
-    .media-page {
-      padding: 10px 10px 22px;
-    }
-
-    .polaroid {
-      padding: 6px 6px 8px;
-    }
-
-    .washi-tape {
-      width: 52px;
-      height: 14px;
-      top: 4px;
-    }
-
-    .caption-input {
-      font-size: 0.92rem;
-    }
-
-    .date-row, .date-input {
-      font-size: 0.8rem;
-    }
-
-    .page-number {
-      font-size: 0.85rem;
-    }
-
-    .delete-btn {
-      width: 24px;
-      height: 24px;
-      font-size: 1rem;
-      top: 6px;
-      right: 6px;
-    }
-
-    .cover-frame {
-      padding: 12px 10px;
-    }
-
-    .btn {
-      padding: 8px 14px;
-      font-size: 1.05rem;
-    }
+    h1 { font-size: 2.3rem; }
+    .subtitle { font-size: 1.1rem; }
+    .cover-title { font-size: 2rem; }
+    .cover-sub { font-size: 1.05rem; }
+    button, .btn-label { font-size: 1.05rem; padding: 8px 14px; }
+    .media-container { padding: 10px 10px 22px; }
+    .note-input { font-size: 0.98rem; }
+    .date-input { font-size: 0.85rem; }
   }
 </style>
 </head>
 <body>
 
-  <header>
-    <h1>Cuốn Sách Kỷ Niệm</h1>
-    <p class="subtitle">Những trang giấy cũ lưu giữ từng khoảnh khắc đáng nhớ</p>
-  </header>
+  <h1>Kỷ Niệm A4</h1>
+  <p class="subtitle">Những trang giấy cũ chứa đựng khoảnh khắc đẹp (2024 – 2027)</p>
+  <div class="sync-status" id="syncStatus">Đang kết nối kho kỷ niệm chung...</div>
 
-  <!-- Thanh công cụ âm thanh & nhạc nền -->
-  <div class="top-toolbar">
-    <button id="sfxToggleBtn" class="tool-pill active" onclick="toggleSfx()" title="Bật hoặc tắt tiếng lật giấy">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <span id="sfxLabel">Âm lật giấy: Bật</span>
-    </button>
+  <div class="book-wrapper">
+    <div class="book closed" id="book">
+      <div class="book-spine"></div>
+    </div>
+  </div>
 
-    <label class="tool-pill" title="Chọn file nhạc MP3 từ máy làm nhạc nền">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-      <span id="musicFileLabel">Chọn nhạc nền (.mp3)</span>
+  <div class="controls">
+    <button id="prevBtn" onclick="prevPage()" disabled>← Trang trước</button>
+    <span class="page-info" id="pageInfo">Trang bìa</span>
+    <button id="nextBtn" onclick="nextPage()">Trang sau →</button>
+  </div>
+
+  <div class="actions">
+    <label class="btn-label upload-btn">
+      + Thêm ảnh / video
+      <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+    </label>
+    <button class="sfx-btn" id="sfxBtn" onclick="toggleSfx()">🔊 Tiếng lật trang</button>
+    <label class="btn-label music-btn" id="musicUploadLabel">
+      🎵 Chọn nhạc nền
       <input type="file" id="musicInput" accept="audio/*">
     </label>
-
-    <button id="musicPlayBtn" class="tool-pill" onclick="toggleMusic()" style="display:none;">
-      <span id="musicPlayText">Phát nhạc</span>
-    </button>
+    <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()" style="display:none;">▶ Phát nhạc</button>
+    <button onclick="loadSharedAlbum(true)">↻ Làm mới</button>
+    <button class="danger-btn" onclick="confirmClearAll()">Xóa tất cả</button>
   </div>
 
-  <!-- Sân khấu sách 3D -->
-  <div class="book-stage">
-    <div class="book closed-front" id="book">
-      <!-- Các trang sẽ được render bằng JS -->
-    </div>
-  </div>
+  <audio id="bgMusic" loop></audio>
 
-  <!-- Điều khiển trang & thao tác -->
-  <div class="controls-panel">
-    <div class="nav-row">
-      <button class="btn" id="prevBtn" onclick="prevPage()" disabled>← Trang trước</button>
-      <span class="page-info" id="pageInfo">Trang bìa</span>
-      <button class="btn" id="nextBtn" onclick="nextPage()">Trang sau →</button>
-    </div>
-
-    <div class="slider-wrap">
-      <span style="font-size:0.95rem; opacity:0.8;">Bìa</span>
-      <input type="range" id="pageSlider" class="page-slider" min="0" max="1" value="0" oninput="jumpToSpread(this.value)">
-      <span style="font-size:0.95rem; opacity:0.8;">Cuối</span>
-    </div>
-
-    <div class="nav-row">
-      <label class="btn btn-add" style="cursor:pointer;">
-        + Thêm ảnh / video
-        <input type="file" id="fileInput" accept="image/*,video/*" multiple>
-      </label>
-      <button class="btn btn-clear" onclick="confirmClearAll()">Xóa tất cả</button>
-    </div>
-
-    <p class="storage-hint" id="storageHint">Dữ liệu được tự động lưu trên trình duyệt bằng IndexedDB.</p>
-  </div>
-
-  <!-- Modal xác nhận tùy chỉnh -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-box">
-      <h3 id="modalTitle">Xác nhận</h3>
-      <p id="modalMessage">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <p id="confirmMessage">Bạn có chắc muốn thực hiện?</p>
       <div class="modal-actions">
-        <button class="btn" onclick="closeModal()">Hủy bỏ</button>
-        <button class="btn btn-clear" id="modalConfirmBtn">Đồng ý</button>
+        <button id="confirmCancelBtn">Hủy</button>
+        <button id="confirmOkBtn" class="danger-btn">Đồng ý</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast thông báo -->
-  <div class="toast" id="toast"></div>
-
-  <!-- Thẻ audio phát nhạc nền -->
-  <audio id="bgAudio" loop></audio>
-
 <script>
-  // =========================================================
-  // 1. CẤU HÌNH INDEXEDDB (LƯU TRỮ LÂU DÀI ẢNH/VIDEO/GHI CHÚ)
-  // =========================================================
-  const DB_NAME = 'CuonSachKyNiemDB';
-  const DB_VERSION = 1;
-  const MEDIA_STORE = 'memories';
-  const SETTINGS_STORE = 'settings';
-  let db = null;
+  // ===== CẤU HÌNH CLOUDINARY & FIREBASE CỦA LỚP =====
+  // Nếu tải ảnh báo lỗi preset/cloud name, hãy thử đảo vị trí cloudName và uploadPreset ở 2 dòng dưới.
+  const CLOUD_CONFIG = {
+    cloudName: 'a4-2427',
+    uploadPreset: 'sgg7a8fv',
+    firebaseUrl: 'https://a42427-80765-default-rtdb.asia-southeast1.firebasedatabase.app'
+  };
 
-  function openDatabase() {
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open(DB_NAME, DB_VERSION);
+  const ALBUM_ENDPOINT = `${CLOUD_CONFIG.firebaseUrl.replace(/\/$/, '')}/memories.json`;
 
-      request.onupgradeneeded = (e) => {
-        const database = e.target.result;
-        if (!database.objectStoreNames.contains(MEDIA_STORE)) {
-          database.createObjectStore(MEDIA_STORE, { keyPath: 'id', autoIncrement: true });
-        }
-        if (!database.objectStoreNames.contains(SETTINGS_STORE)) {
-          database.createObjectStore(SETTINGS_STORE, { keyPath: 'key' });
-        }
-      };
-
-      request.onsuccess = (e) => {
-        db = e.target.result;
-        resolve(db);
-      };
-
-      request.onerror = (e) => reject(e.target.error);
-    });
-  }
-
-  function dbGetAllMedia() {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readonly');
-      const store = tx.objectStore(MEDIA_STORE);
-      const req = store.getAll();
-      req.onsuccess = () => resolve(req.result || []);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  function dbAddMedia(record) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readwrite');
-      const store = tx.objectStore(MEDIA_STORE);
-      const req = store.add(record);
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  function dbUpdateMedia(record) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readwrite');
-      const store = tx.objectStore(MEDIA_STORE);
-      const req = store.put(record);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  function dbDeleteMedia(id) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readwrite');
-      const store = tx.objectStore(MEDIA_STORE);
-      const req = store.delete(id);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  function dbClearAllMedia() {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readwrite');
-      const store = tx.objectStore(MEDIA_STORE);
-      const req = store.clear();
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  function dbSaveSetting(key, value) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(SETTINGS_STORE, 'readwrite');
-      const store = tx.objectStore(SETTINGS_STORE);
-      const req = store.put({ key, value });
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  function dbGetSetting(key) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(SETTINGS_STORE, 'readonly');
-      const store = tx.objectStore(SETTINGS_STORE);
-      const req = store.get(key);
-      req.onsuccess = () => resolve(req.result ? req.result.value : null);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  // =========================================================
-  // 2. HIỆU ỨNG ÂM THANH LẬT GIẤY (WEB AUDIO API)
-  // =========================================================
+  let mediaList = [];
+  let currentPage = 0;
+  let totalPages = 1;
   let sfxEnabled = true;
   let audioCtx = null;
+  let isUploading = false;
+  let isEditingInput = false;
+  let saveNoteTimer = null;
 
-  function playPageFlipSound() {
+  const book = document.getElementById('book');
+  const fileInput = document.getElementById('fileInput');
+  const musicInput = document.getElementById('musicInput');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggleBtn = document.getElementById('musicToggleBtn');
+  const sfxBtn = document.getElementById('sfxBtn');
+  const pageInfo = document.getElementById('pageInfo');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const syncStatus = document.getElementById('syncStatus');
+
+  // ===== TRẠNG THÁI ĐỒNG BỘ =====
+  function setStatus(text, type = '') {
+    syncStatus.textContent = text;
+    syncStatus.className = `sync-status ${type}`;
+  }
+
+  // ===== ÂM THANH LẬT GIẤY (Web Audio API) =====
+  function playFlipSound() {
     if (!sfxEnabled) return;
     try {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-
-      const duration = 0.24;
-      const sampleRate = audioCtx.sampleRate;
-      const buffer = audioCtx.createBuffer(1, sampleRate * duration, sampleRate);
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.14);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const data = buffer.getChannelData(0);
-
-      for (let i = 0; i < data.length; i++) {
-        const progress = i / data.length;
-        // Bao âm mô phỏng tiếng giấy sột soạt nhẹ
-        const envelope = Math.sin(progress * Math.PI) * (1 - progress * 0.45);
-        data[i] = (Math.random() * 2 - 1) * envelope * 0.35;
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
       }
-
-      const source = audioCtx.createBufferSource();
-      source.buffer = buffer;
-
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
       const filter = audioCtx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(2200, audioCtx.currentTime + duration);
-      filter.Q.value = 1.2;
-
+      filter.frequency.value = 1100;
+      filter.Q.value = 0.8;
       const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-
-      source.connect(filter);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      noise.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
-      source.start();
-    } catch (err) {
-      // Bỏ qua nếu trình duyệt chặn audio context
-    }
+      noise.start();
+    } catch (_) {}
   }
 
   function toggleSfx() {
     sfxEnabled = !sfxEnabled;
-    const btn = document.getElementById('sfxToggleBtn');
-    const label = document.getElementById('sfxLabel');
-    btn.classList.toggle('active', sfxEnabled);
-    label.textContent = sfxEnabled ? 'Âm lật giấy: Bật' : 'Âm lật giấy: Tắt';
-    if (sfxEnabled) playPageFlipSound();
+    sfxBtn.textContent = sfxEnabled ? '🔊 Tiếng lật trang' : '🔇 Tắt tiếng lật';
   }
 
-  // =========================================================
-  // 3. NHẠC NỀN DỊU NHẸ (LƯU TRONG INDEXEDDB)
-  // =========================================================
-  const musicInput = document.getElementById('musicInput');
-  const bgAudio = document.getElementById('bgAudio');
-  const musicPlayBtn = document.getElementById('musicPlayBtn');
-  const musicPlayText = document.getElementById('musicPlayText');
-  const musicFileLabel = document.getElementById('musicFileLabel');
-  let musicObjectUrl = null;
+  // ===== HỘP THOẠI XÁC NHẬN =====
+  function showConfirm(message) {
+    return new Promise((resolve) => {
+      const modal = document.getElementById('confirmModal');
+      const msg = document.getElementById('confirmMessage');
+      const ok = document.getElementById('confirmOkBtn');
+      const cancel = document.getElementById('confirmCancelBtn');
+      msg.textContent = message;
+      modal.classList.add('open');
+      const cleanup = (result) => {
+        modal.classList.remove('open');
+        ok.onclick = null;
+        cancel.onclick = null;
+        resolve(result);
+      };
+      ok.onclick = () => cleanup(true);
+      cancel.onclick = () => cleanup(false);
+    });
+  }
 
-  musicInput.addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
+  // ===== LƯU DỰ PHÒNG CỤC BỘ (localStorage) =====
+  function saveLocalCache() {
     try {
-      await dbSaveSetting('bgMusic', { blob: file, name: file.name });
-      loadMusicFromBlob(file, file.name, true);
-      showToast('Đã thêm nhạc nền: ' + file.name);
+      localStorage.setItem('a4_kyniem_cache', JSON.stringify(mediaList));
+    } catch (_) {}
+  }
+
+  function loadLocalCache() {
+    try {
+      const raw = localStorage.getItem('a4_kyniem_cache');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (_) {}
+    return [];
+  }
+
+  // ===== ĐỒNG BỘ FIREBASE =====
+  async function loadSharedAlbum(manual = false) {
+    if (isUploading || isEditingInput) return;
+    if (manual) setStatus('Đang tải kỷ niệm mới nhất...', 'busy');
+    try {
+      const res = await fetch(ALBUM_ENDPOINT, { cache: 'no-store' });
+      if (!res.ok) throw new Error('Không đọc được Firebase');
+      const data = await res.json();
+      let remoteItems = [];
+      if (Array.isArray(data)) {
+        remoteItems = data.filter(Boolean);
+      } else if (data && typeof data === 'object') {
+        remoteItems = Object.values(data).filter(Boolean);
+      }
+
+      const changed = JSON.stringify(remoteItems) !== JSON.stringify(mediaList);
+      if (changed || manual) {
+        mediaList = remoteItems;
+        saveLocalCache();
+        buildBook();
+      }
+      setStatus(`Đã đồng bộ (${mediaList.length} kỷ niệm)`, 'ok');
     } catch (err) {
-      showToast('Không thể lưu file nhạc nền.');
+      console.warn('Lỗi tải Firebase:', err);
+      if (mediaList.length === 0) {
+        mediaList = loadLocalCache();
+        buildBook();
+      }
+      setStatus('Đang xem bản lưu tạm trên máy (lỗi mạng/quyền đọc)', 'err');
     }
-    musicInput.value = '';
-  });
+  }
 
-  function loadMusicFromBlob(blob, name, autoPlay = false) {
-    if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
-    musicObjectUrl = URL.createObjectURL(blob);
-    bgAudio.src = musicObjectUrl;
-    bgAudio.volume = 0.45;
-    musicFileLabel.textContent = name.length > 18 ? name.slice(0, 16) + '...' : name;
-    musicPlayBtn.style.display = 'inline-flex';
-    if (autoPlay) {
-      bgAudio.play().then(() => {
-        musicPlayBtn.classList.add('active');
-        musicPlayText.textContent = 'Tạm dừng nhạc';
-      }).catch(() => {
-        musicPlayBtn.classList.remove('active');
-        musicPlayText.textContent = 'Phát nhạc';
+  async function saveSharedAlbum() {
+    saveLocalCache();
+    setStatus('Đang lưu lên kho chung...', 'busy');
+    try {
+      const res = await fetch(ALBUM_ENDPOINT, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(mediaList)
       });
+      if (!res.ok) throw new Error('Không ghi được Firebase');
+      setStatus(`Đã lưu & chia sẻ (${mediaList.length} kỷ niệm)`, 'ok');
+    } catch (err) {
+      console.error('Lỗi ghi Firebase:', err);
+      setStatus('Lưu lên kho chung thất bại (kiểm tra Rules Firebase)', 'err');
     }
   }
 
-  function toggleMusic() {
-    if (!bgAudio.src) return;
-    if (bgAudio.paused) {
-      bgAudio.play().then(() => {
-        musicPlayBtn.classList.add('active');
-        musicPlayText.textContent = 'Tạm dừng nhạc';
-      }).catch(() => showToast('Nhấn lại để phát nhạc.'));
-    } else {
-      bgAudio.pause();
-      musicPlayBtn.classList.remove('active');
-      musicPlayText.textContent = 'Phát nhạc';
+  // ===== UPLOAD CLOUDINARY =====
+  async function uploadToCloudinary(file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', CLOUD_CONFIG.uploadPreset);
+    const resourceType = file.type.startsWith('video') ? 'video' : 'image';
+    const url = `https://api.cloudinary.com/v1_1/${CLOUD_CONFIG.cloudName}/${resourceType}/upload`;
+    const res = await fetch(url, { method: 'POST', body: formData });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData?.error?.message || 'Upload Cloudinary thất bại');
     }
+    const data = await res.json();
+    return {
+      id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      type: resourceType,
+      url: data.secure_url,
+      name: file.name,
+      note: '',
+      date: new Date().toISOString().slice(0, 10)
+    };
   }
 
-  // =========================================================
-  // 4. TRẠNG THÁI SÁCH & RENDER HAI MẶT GIẤY
-  // =========================================================
-  let mediaList = [];   // [{ id, type, blob, url, name, caption, date }]
-  let currentSpread = 0; // 0: bìa trước, 1..totalSheets-1: bên trong, totalSheets: đóng bìa sau
-  let totalSheets = 1;
-
-  const bookEl = document.getElementById('book');
-  const fileInput = document.getElementById('fileInput');
-  const pageInfo = document.getElementById('pageInfo');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const pageSlider = document.getElementById('pageSlider');
-  const storageHint = document.getElementById('storageHint');
-
-  // Thêm nhiều ảnh/video cùng lúc
   fileInput.addEventListener('change', async (e) => {
     const files = Array.from(e.target.files);
     if (!files.length) return;
+    isUploading = true;
+    let uploadedCount = 0;
 
-    const today = new Date().toISOString().split('T')[0];
-    let addedCount = 0;
-
-    for (const file of files) {
-      const type = file.type.startsWith('video') ? 'video' : 'image';
-      const record = {
-        type,
-        blob: file,
-        name: file.name,
-        caption: '',
-        date: today,
-        createdAt: Date.now() + addedCount
-      };
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      setStatus(`Đang tải ${i + 1}/${files.length}: ${file.name}...`, 'busy');
       try {
-        const id = await dbAddMedia(record);
-        const url = URL.createObjectURL(file);
-        mediaList.push({ ...record, id, url });
-        addedCount++;
+        const item = await uploadToCloudinary(file);
+        mediaList.push(item);
+        uploadedCount++;
       } catch (err) {
-        console.error('Lỗi lưu media:', err);
+        console.error(err);
+        setStatus(`Lỗi tải "${file.name}": ${err.message}`, 'err');
+        await new Promise(r => setTimeout(r, 2200));
       }
     }
 
-    if (addedCount > 0) {
-      showToast(`Đã thêm ${addedCount} kỷ niệm vào sách!`);
-      buildBook();
-      // Nếu đang ở bìa trước thì tự mở sang trang đầu để xem
-      if (currentSpread === 0) {
-        setTimeout(() => nextPage(), 180);
-      }
-    }
+    isUploading = false;
     fileInput.value = '';
+    if (uploadedCount > 0) {
+      buildBook();
+      await saveSharedAlbum();
+    }
   });
 
-  // Cập nhật ghi chú / ngày kỷ niệm và lưu vào IndexedDB
-  async function updateMediaField(id, field, value) {
-    const item = mediaList.find(m => m.id === id);
-    if (!item) return;
-    item[field] = value;
+  // ===== SỬA GHI CHÚ / NGÀY =====
+  function updateMeta(index, field, value) {
+    if (!mediaList[index]) return;
+    mediaList[index][field] = value;
+    clearTimeout(saveNoteTimer);
+    saveNoteTimer = setTimeout(() => {
+      saveSharedAlbum();
+    }, 800);
+  }
 
-    const { url, ...dbRecord } = item;
-    try {
-      await dbUpdateMedia(dbRecord);
-    } catch (err) {
-      console.error('Lỗi cập nhật:', err);
+  // ===== XÓA 1 TRANG / XÓA TẤT CẢ =====
+  async function deleteMedia(index) {
+    const ok = await showConfirm('Bạn muốn xóa kỷ niệm này khỏi album chung của lớp?');
+    if (!ok) return;
+    mediaList.splice(index, 1);
+    if (currentPage > mediaList.length) currentPage = mediaList.length;
+    buildBook();
+    await saveSharedAlbum();
+  }
+
+  async function confirmClearAll() {
+    if (mediaList.length === 0) return;
+    const ok = await showConfirm('Cảnh báo: Xóa hết kỷ niệm trên sách của CẢ LỚP?');
+    if (!ok) return;
+    mediaList = [];
+    currentPage = 0;
+    buildBook();
+    await saveSharedAlbum();
+  }
+
+  // ===== NHẠC NỀN (CỤC BỘ) =====
+  musicInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    bgMusic.src = url;
+    musicToggleBtn.style.display = 'inline-flex';
+    bgMusic.play().then(() => {
+      musicToggleBtn.textContent = '⏸ Tạm dừng nhạc';
+    }).catch(() => {
+      musicToggleBtn.textContent = '▶ Phát nhạc';
+    });
+    musicInput.value = '';
+  });
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicToggleBtn.textContent = '⏸ Tạm dừng nhạc';
+    } else {
+      bgMusic.pause();
+      musicToggleBtn.textContent = '▶ Phát nhạc';
     }
   }
 
-  // Xóa 1 trang kỷ niệm
-  function confirmDeleteMedia(id) {
-    openModal(
-      'Xóa kỷ niệm này?',
-      'Ảnh/video cùng ghi chú trên trang này sẽ bị xóa khỏi cuốn sách.',
-      async () => {
-        const idx = mediaList.findIndex(m => m.id === id);
-        if (idx === -1) return;
-        try {
-          await dbDeleteMedia(id);
-          URL.revokeObjectURL(mediaList[idx].url);
-          mediaList.splice(idx, 1);
-          showToast('Đã xóa 1 trang kỷ niệm.');
-          buildBook();
-        } catch (err) {
-          showToast('Có lỗi khi xóa trang.');
-        }
-      }
-    );
+  // ===== DỰNG CUỐN SÁCH =====
+  function escapeAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  // Xóa tất cả
-  function confirmClearAll() {
-    if (mediaList.length === 0) {
-      showToast('Cuốn sách hiện chưa có kỷ niệm nào.');
-      return;
-    }
-    openModal(
-      'Xóa tất cả kỷ niệm?',
-      'Toàn bộ ảnh, video và ghi chú trong sách sẽ bị xóa vĩnh viễn.',
-      async () => {
-        try {
-          await dbClearAllMedia();
-          mediaList.forEach(m => URL.revokeObjectURL(m.url));
-          mediaList = [];
-          currentSpread = 0;
-          buildBook();
-          showToast('Đã làm mới cuốn sách.');
-        } catch (err) {
-          showToast('Không thể xóa dữ liệu.');
-        }
-      }
-    );
-  }
+  function buildBook() {
+    const spine = book.querySelector('.book-spine');
+    book.innerHTML = '';
+    if (spine) book.appendChild(spine);
 
-  // Tạo HTML cho 1 trang chứa ảnh/video kiểu polaroid
-  function createMediaFaceHTML(item, displayPageNum) {
-    if (!item) {
-      return `
-        <div class="empty-state">
-          <h3>Trang giấy còn trống</h3>
-          <p>Nhấn <b>"+ Thêm ảnh / video"</b> bên dưới để viết tiếp câu chuyện kỷ niệm của bạn.</p>
+    totalPages = mediaList.length + 1;
+
+    // Bìa sách
+    const cover = document.createElement('div');
+    cover.className = 'page cover';
+    cover.dataset.index = 0;
+    cover.innerHTML = `
+      <div class="page-face front">
+        <div class="cover-title">Kỷ Niệm A4</div>
+        <div class="cover-sub">Niên khóa 2024 – 2027</div>
+        <div class="cover-badge">${mediaList.length} tấm ảnh / video</div>
+      </div>
+      <div class="page-face back">
+        <div class="empty-msg">
+          ${mediaList.length === 0 ? 'Chưa có ảnh nào.<br>Bấm "+ Thêm ảnh / video" để mở đầu cuốn sách!' : 'Lật trang để xem những khoảnh khắc của lớp mình...'}
         </div>
-        <span class="page-number">${displayPageNum}</span>
-      `;
-    }
+      </div>
+    `;
+    book.appendChild(cover);
 
-    const mediaTag = item.type === 'video'
-      ? `<video src="${item.url}" controls playsinline preload="metadata"></video>`
-      : `<img src="${item.url}" alt="${escapeHtml(item.name || 'Kỷ niệm')}" loading="lazy">`;
+    // Các trang kỷ niệm
+    mediaList.forEach((item, index) => {
+      const page = document.createElement('div');
+      page.className = 'page';
+      page.dataset.index = index + 1;
 
-    return `
-      <div class="media-page">
-        <div class="washi-tape"></div>
-        <button class="delete-btn" onclick="event.stopPropagation(); confirmDeleteMedia(${item.id})" title="Xóa trang này">×</button>
-        <div class="polaroid">
-          <div class="polaroid-media">${mediaTag}</div>
-          <div class="polaroid-meta" onclick="event.stopPropagation()">
-            <input
-              type="text"
-              class="caption-input"
-              placeholder="Viết vài dòng ghi chú..."
-              value="${escapeHtml(item.caption || '')}"
-              onchange="updateMediaField(${item.id}, 'caption', this.value)"
-            >
-            <div class="date-row">
-              <span>Ngày:</span>
-              <input
-                type="date"
-                class="date-input"
-                value="${escapeHtml(item.date || '')}"
-                onchange="updateMediaField(${item.id}, 'date', this.value)"
-              >
+      const mediaHTML = item.type === 'video'
+        ? `<video src="${escapeAttr(item.url)}" controls playsinline></video>`
+        : `<img src="${escapeAttr(item.url)}" alt="${escapeAttr(item.name)}" loading="lazy">`;
+
+      page.innerHTML = `
+        <div class="page-face front">
+          <div class="media-container">
+            <div class="polaroid">
+              <div class="polaroid-frame">${mediaHTML}</div>
+              <div class="meta-inputs" onclick="event.stopPropagation()">
+                <input class="note-input" type="text" placeholder="Viết ghi chú cho kỷ niệm này..."
+                  value="${escapeAttr(item.note)}"
+                  onfocus="isEditingInput=true" onblur="isEditingInput=false"
+                  oninput="updateMeta(${index}, 'note', this.value)">
+                <input class="date-input" type="date"
+                  value="${escapeAttr(item.date)}"
+                  onfocus="isEditingInput=true" onblur="isEditingInput=false"
+                  onchange="updateMeta(${index}, 'date', this.value)">
+              </div>
             </div>
+            <span class="page-number">${index + 1}</span>
+            <button class="delete-btn" onclick="event.stopPropagation(); deleteMedia(${index})" title="Xóa trang này">×</button>
           </div>
         </div>
-        <span class="page-number">${displayPageNum}</span>
-      </div>
-    `;
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  // Dựng toàn bộ cuốn sách (gồm 2 mặt mỗi tờ giấy)
-  function buildBook() {
-    bookEl.innerHTML = '';
-
-    // Thêm gáy sách
-    const spine = document.createElement('div');
-    spine.className = 'book-spine';
-    bookEl.appendChild(spine);
-
-    // Số cặp trang nội dung bên trong (trừ trang bìa trước)
-    // Mặt sau của tờ bìa (sheet 0 back) sẽ là Lời đề tựa
-    // Các mediaList sẽ được xếp liên tiếp: sheet 1 front (trang 1), sheet 1 back (trang 2)...
-    const innerSheets = Math.max(1, Math.ceil(mediaList.length / 2));
-    // Thêm 1 tờ bìa sau cùng
-    totalSheets = 1 + innerSheets + 1;
-
-    // ===== TỜ 0: BÌA TRƯỚC (mặt trước) & LỜI ĐỀ TỰA (mặt sau) =====
-    const coverSheet = document.createElement('div');
-    coverSheet.className = 'page cover';
-    coverSheet.dataset.index = 0;
-    coverSheet.innerHTML = `
-      <div class="page-face front">
-        <div class="cover-frame">
-          <div class="cover-ornament">❦ • ❦</div>
-          <div class="cover-title">Kỷ Niệm</div>
-          <div class="cover-sub">Cuốn sách lưu giữ những khoảnh khắc đẹp nhất</div>
-          <div class="cover-count">${mediaList.length} khoảnh khắc đã lưu</div>
-        </div>
-      </div>
-      <div class="page-face back">
-        <div class="empty-state">
-          <h3>Gửi chính mình...</h3>
-          <p>Thời gian sẽ trôi đi, nhưng những bức ảnh, thước phim và dòng ghi chú ở đây sẽ giữ mãi hơi ấm của ngày hôm nay.</p>
-          <p style="font-size:0.95rem; opacity:0.8;">Nhấn vào trang bên phải hoặc nút “Trang sau” để lật sách.</p>
-        </div>
-      </div>
-    `;
-    bookEl.appendChild(coverSheet);
-
-    // ===== CÁC TỜ NỘI DUNG (2 KỶ NIỆM / TỜ) =====
-    for (let s = 0; s < innerSheets; s++) {
-      const sheetIdx = s + 1;
-      const frontItem = mediaList[s * 2] || null;
-      const backItem = mediaList[s * 2 + 1] || null;
-
-      const sheet = document.createElement('div');
-      sheet.className = 'page';
-      sheet.dataset.index = sheetIdx;
-      sheet.innerHTML = `
-        <div class="page-face front">
-          ${createMediaFaceHTML(frontItem, s * 2 + 1)}
-        </div>
         <div class="page-face back">
-          ${createMediaFaceHTML(backItem, s * 2 + 2)}
+          <div class="empty-msg">Trang ${index + 1}</div>
         </div>
       `;
-      bookEl.appendChild(sheet);
-    }
+      book.appendChild(page);
+    });
 
-    // ===== TỜ CUỐI: TRANG KẾT (mặt trước) & BÌA SAU (mặt sau) =====
-    const endSheet = document.createElement('div');
-    endSheet.className = 'page cover-back';
-    endSheet.dataset.index = totalSheets - 1;
-    endSheet.innerHTML = `
-      <div class="page-face front">
-        <div class="empty-state">
-          <h3>Còn tiếp...</h3>
-          <p>Cuộc hành trình vẫn đang tiếp diễn. Hãy thêm thật nhiều kỷ niệm mới nhé!</p>
-        </div>
-      </div>
-      <div class="page-face back">
-        <div class="cover-ornament">❦</div>
-        <p style="font-size:1.3rem; margin-top:8px;">Cuốn Sách Kỷ Niệm</p>
-        <p style="font-size:1rem; opacity:0.75; margin-top:4px;">Đã lưu ${mediaList.length} khoảnh khắc</p>
-      </div>
-    `;
-    bookEl.appendChild(endSheet);
-
-    // Cập nhật giới hạn slider
-    if (currentSpread > totalSheets) currentSpread = totalSheets;
-    pageSlider.max = totalSheets;
-    storageHint.textContent = `Đang lưu trữ an toàn ${mediaList.length} kỷ niệm trên trình duyệt (IndexedDB).`;
-
+    if (currentPage > totalPages) currentPage = totalPages;
     updateBookState();
   }
 
   function updateBookState() {
     const pages = document.querySelectorAll('.page');
-
-    pages.forEach((p) => {
+    pages.forEach(p => {
       const idx = parseInt(p.dataset.index, 10);
-      if (idx < currentSpread) {
+      if (idx < currentPage) {
         p.classList.add('flipped');
         p.style.zIndex = 10 + idx;
       } else {
@@ -1303,150 +818,62 @@
       }
     });
 
-    // Tự căn giữa sách khi đóng bìa trước hoặc bìa sau
-    bookEl.classList.remove('closed-front', 'closed-back');
-    if (currentSpread === 0) {
-      bookEl.classList.add('closed-front');
+    book.classList.toggle('closed', currentPage === 0);
+
+    if (currentPage === 0) {
       pageInfo.textContent = 'Trang bìa';
-    } else if (currentSpread === totalSheets) {
-      bookEl.classList.add('closed-back');
-      pageInfo.textContent = 'Bìa sau';
+    } else if (currentPage > mediaList.length) {
+      pageInfo.textContent = 'Hết sách';
     } else {
-      const rightNum = (currentSpread - 1) * 2 + 1;
-      pageInfo.textContent = `Trang ${rightNum}`;
+      pageInfo.textContent = `Trang ${currentPage} / ${mediaList.length}`;
     }
 
-    pageSlider.value = currentSpread;
-    prevBtn.disabled = currentSpread === 0;
-    nextBtn.disabled = currentSpread >= totalSheets;
-  }
-
-  function pauseAllVideos() {
-    document.querySelectorAll('video').forEach(v => {
-      try { v.pause(); } catch (e) {}
-    });
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage >= totalPages || mediaList.length === 0;
   }
 
   function nextPage() {
-    if (currentSpread < totalSheets) {
-      pauseAllVideos();
-      currentSpread++;
-      playPageFlipSound();
+    if (currentPage < totalPages && mediaList.length > 0) {
+      currentPage++;
+      playFlipSound();
       updateBookState();
     }
   }
 
   function prevPage() {
-    if (currentSpread > 0) {
-      pauseAllVideos();
-      currentSpread--;
-      playPageFlipSound();
+    if (currentPage > 0) {
+      currentPage--;
+      playFlipSound();
       updateBookState();
     }
   }
 
-  function jumpToSpread(val) {
-    const target = parseInt(val, 10);
-    if (target !== currentSpread) {
-      pauseAllVideos();
-      currentSpread = target;
-      playPageFlipSound();
-      updateBookState();
-    }
-  }
-
-  // Điều hướng bằng phím mũi tên
   document.addEventListener('keydown', (e) => {
-    const activeTag = document.activeElement?.tagName;
-    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+    if (document.activeElement.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight') nextPage();
     if (e.key === 'ArrowLeft') prevPage();
   });
 
-  // Bấm trực tiếp vào trang sách để lật
-  bookEl.addEventListener('click', (e) => {
-    if (
-      e.target.closest('.delete-btn') ||
-      e.target.closest('.polaroid-meta') ||
-      e.target.tagName === 'VIDEO' ||
-      e.target.tagName === 'INPUT'
-    ) {
-      return;
-    }
-
+  book.addEventListener('click', (e) => {
+    if (e.target.closest('.delete-btn') || e.target.closest('.meta-inputs') || e.target.tagName === 'VIDEO') return;
     const page = e.target.closest('.page');
     if (!page) return;
     const idx = parseInt(page.dataset.index, 10);
-
-    if (idx === currentSpread) nextPage();
-    else if (idx === currentSpread - 1) prevPage();
+    if (idx === currentPage) nextPage();
+    else if (idx === currentPage - 1) prevPage();
   });
 
-  // =========================================================
-  // 5. MODAL XÁC NHẬN & TOAST THÔNG BÁO
-  // =========================================================
-  let modalCallback = null;
-  const confirmModal = document.getElementById('confirmModal');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalMessage = document.getElementById('modalMessage');
-  const modalConfirmBtn = document.getElementById('modalConfirmBtn');
-
-  function openModal(title, message, onConfirm) {
-    modalTitle.textContent = title;
-    modalMessage.textContent = message;
-    modalCallback = onConfirm;
-    confirmModal.classList.add('open');
-  }
-
-  function closeModal() {
-    confirmModal.classList.remove('open');
-    modalCallback = null;
-  }
-
-  modalConfirmBtn.addEventListener('click', () => {
-    if (modalCallback) modalCallback();
-    closeModal();
+  // Tự đồng bộ định kỳ và khi quay lại tab
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) loadSharedAlbum(false);
   });
+  setInterval(() => {
+    if (!document.hidden) loadSharedAlbum(false);
+  }, 20000);
 
-  confirmModal.addEventListener('click', (e) => {
-    if (e.target === confirmModal) closeModal();
-  });
-
-  let toastTimer = null;
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-  }
-
-  // =========================================================
-  // 6. KHỞI TẠO ỨNG DỤNG
-  // =========================================================
-  async function initApp() {
-    try {
-      await openDatabase();
-      const savedMedia = await dbGetAllMedia();
-      savedMedia.sort((a, b) => (a.createdAt || a.id) - (b.createdAt || b.id));
-      mediaList = savedMedia.map(item => ({
-        ...item,
-        url: URL.createObjectURL(item.blob)
-      }));
-
-      const savedMusic = await dbGetSetting('bgMusic');
-      if (savedMusic && savedMusic.blob) {
-        loadMusicFromBlob(savedMusic.blob, savedMusic.name, false);
-      }
-    } catch (err) {
-      console.error('Không thể khởi tạo IndexedDB:', err);
-      storageHint.textContent = 'Trình duyệt không hỗ trợ IndexedDB, dữ liệu sẽ chỉ lưu tạm trong phiên này.';
-    }
-
-    buildBook();
-  }
-
-  window.addEventListener('load', initApp);
+  // Khởi động
+  buildBook();
+  loadSharedAlbum(false);
 </script>
 </body>
 </html>
